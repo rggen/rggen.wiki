@@ -16,7 +16,7 @@ protocol :apb
 ```
 
 For YAML and JSON, you can describe your configuration by using associative array notation.
-Key names are used as attribute names so you can write your configuratoin file in YAML or JSON like below:
+Key names are used as attribute names so you can write your configuration file in YAML or JSON like below:
 
 ```yaml
 bus_width: 32
@@ -32,7 +32,7 @@ protocol: apb
 }
 ```
 
-## Configuratoin Attributes
+## Configuration Attributes
 
 ### bus_width
 
@@ -50,7 +50,7 @@ This is to specify width of data bus.
 This is to specify width of address bus.
 
 * Allowed value
-    * positive value alinged with bus width
+    * positive value aligned with bus width
 * Default value
     * 32
 * API/Key name
@@ -79,7 +79,7 @@ This is specify how declare array ports for generated SystemVerilog RTL.
     * packed
         * use packed array format
     * unpacked
-        * use unpakced array format
+        * use unpacked array format
     * vectorized
         * serialize to one-dimension vector
 * Default value
@@ -87,7 +87,7 @@ This is specify how declare array ports for generated SystemVerilog RTL.
 * API/Key name
     * `array_port_format`
 
-For exmaple, a port declaration has following attributes:
+For example, a port declaration has following attributes:
 
 * port name: o_foo
 * direction: output
@@ -116,7 +116,7 @@ output [31:0] o_foo
 
 You can use any formats if you use generated SystemVerilog RTL inside SystemVerilog module.
 
-You may not use unpakced format if you use generated SystemVerilog RTL inside legacy Verilog module or VHDL.
+You may not use unpacked format if you use generated SystemVerilog RTL inside legacy Verilog module or VHDL.
 
 ### fold_sv_interface_port
 
