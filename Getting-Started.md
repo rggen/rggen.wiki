@@ -19,6 +19,8 @@ Next, you need to write register map documents to describe information of contro
 * YAML and JSON
 * Spreadsheet (XLSX, XLS, OSD, CSV)
 
+You want to know detail of register map document, see [[this page|Register Map Document]].
+
 ## Generate Source Files
 
 You can use the `rggen` executable to generate source files from your configuration file and register map documents like below:
