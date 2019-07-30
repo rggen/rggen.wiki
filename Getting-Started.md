@@ -1,19 +1,19 @@
 # Getting Started
 
-This document will describe how to write descriptions of your CSR, how to generate source files from the descriptions and how to integarte generated source files with your design.
+This document will describe how to write descriptions of your CSR, how to generate source files from the descriptions and how to integrate generated source files with your design.
 
 ## Configuration File
 
-At first, you need to write a conifugartion file to descripbe common design information of your design, e.g. bus width, address width, bus protocol. Following file formats are supported.
+At first, you need to write a configuration file to describe common design information of your design, e.g. bus width, address width, bus protocol. Following file formats are supported.
 
 * Ruby with description APIs
 * YAML and JSON
 
-You want to know detail of configuraiton file, see [[this page|Configurable File]].
+You want to know detail of configuration file, see [[this page|Configuration File]].
 
 ## Register Map Documents
 
-Next, you need to write register map documents to descripbe information of control and status registers (CSR) in your design. Following file formats are supported. RgGen can handle these files directly so you don't need any conversions.
+Next, you need to write register map documents to describe information of control and status registers (CSR) in your design. Following file formats are supported. RgGen can handle these files directly so you don't need any conversions.
 
 * Ruby with description APIs
 * YAML and JSON
@@ -34,7 +34,7 @@ Then, `rggen` will write SystemVerilog RTL and UVM RAL models to the current dir
 | SystemVerilog RTL | `block_name`.sv         |
 | UVM RAL model     | `block_name`_ral_pkg.sv |
 
-If you want to change the ourput directory you can add `-o/--output` option to the command:
+If you want to change the output directory you can add `-o/--output` option to the command:
 
 ```
 $ rggen -c your_configuration.yml --output out your_register_map_1.rb your_register_map_2.rb
@@ -42,7 +42,7 @@ $ rggen -c your_configuration.yml --output out your_register_map_1.rb your_regis
 
 Then, source files will be written to the `out` directory.
 
-If you want to know more detals of `rggen` see help message:
+If you want to know more details of `rggen` see help message:
 
 ```
 $ rggen --help
@@ -50,9 +50,9 @@ $ rggen --help
 
 ## Use Generated Files
 
-Generated SystemVerilog RTL and UVM RAL models are constructed by uisng common SystemVerilog modules and UVM RAL class pacakge. You need to get them from GitHub repository and set environment variables.
+Generated SystemVerilog RTL and UVM RAL models are constructed by using common SystemVerilog modules and UVM RAL class package. You need to get them from GitHub repository and set environment variables to show their location.
 
-| File Type         | GitHub Repository                     | Environemnt Variable |
+| File Type         | GitHub Repository                     | Environment Variable |
 |:------------------|:--------------------------------------|:---------------------|
 | SystemVerilog RTL | https://github.com/rggen/rggen-sv-rtl | RGGEN_SV_RTL_ROOT    |
 | UVM RAL model     | https://github.com/rggen/rggen-sv-ral | RGGEN_SV_RAL_ROOT    |
@@ -74,7 +74,7 @@ $ simulator \
 
 ## Try RgGen!
 
-RgGen has sample configuration files and regiter map documents listed below.
+RgGen has sample configuration files and register map documents listed below.
 
 * Configuration File
     * https://github.com/rggen/rggen/blob/master/sample/config.yml
@@ -104,4 +104,4 @@ Execute the above command, you will get following SystemVerilog RTL and UVM RAL 
     * https://github.com/rggen/rggen/blob/master/sample/block_0_ral_pkg.sv
     * https://github.com/rggen/rggen/blob/master/sample/block_1_ral_pkg.sv
 
-In additon, RgGen has an sample testbench to show how to use generated UVM RAL model. You can get the testbench from [here](https://github.com/rggen/rggen-sample-testbench).
+In addition, RgGen has an sample testbench to show how to use generated UVM RAL model. You can get the testbench from [here](https://github.com/rggen/rggen-sample-testbench).
