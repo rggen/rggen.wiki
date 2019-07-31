@@ -55,7 +55,7 @@ You can get a detailed sample from [here](https://github.com/rggen/rggen/blob/ma
 
 ### YAML/JSON
 
-You can describe each register block, register and bit field by using associative array notation. A key corresponds to name of an attribute and a value corresponds to value of an attributes. In addition, for register map, register block and register, there are special members named `register_blocks`, `registers` and `bit_feilds`. Each of them contains an array containing for followed layers.
+You can describe each register block, register and bit field by using associative array notation. A key corresponds to name of an attribute and a value corresponds to value of an attributes. In addition, for register map, register block and register, there are special members named `register_blocks`, `registers` and `bit_fields`. Each of them contains an array containing for followed layers.
 
 This is a simple sample by using YAML format.
 
@@ -94,7 +94,7 @@ Description rules for spreadsheet format are listed below.
 * Put attributes of a register block to 1st and 2nd cells of 3rd column.
 * Start description of registers from 5th row
 * Put attributes of registers to cells from 2nd to 5th
-* Start description of bit fiels from 6th column
+* Start description of bit fields from 6th column
 
 You can get an sample XLSX file from [here](https://github.com/rggen/rggen/blob/master/sample/block_0.xlsx).
 
@@ -150,7 +150,7 @@ This is to specify offset address of a register.
 * Optional
     * No
 
-Two registers can share the same address range if access policies of these regsiters are diffent. That is:
+Two registers can share the same address range if access policies of these registers are different. That is:
 
 | Access Policy 1 | Access Policy 2 | Share Address Range? |
 |:----------------|:----------------|:---------------------|
@@ -175,7 +175,7 @@ This is to specify how many words a register contains. In this context, `word` m
 * Optional
     * Yes
 
-Follwoings are sample notations for each formats.
+Followings are sample notations for each formats.
 
 * Ruby
 
@@ -214,7 +214,7 @@ This is to specify type of a register.
 * Cell location
     * (5 + n, 5)
 * Allowed register types
-    * extenal
+    * external
     * indirect
 * Optional
     * Yes
@@ -229,7 +229,7 @@ This register type is used to assign some registers to the same address range. T
 
 There are two types of index bit field. One is *array index bit field* used as index of an array register. Another one is *value index bit field* used as an enable condition.
 
-For Ruby, YAML and JSON formats, an array notation is used for the description. First element is name of register name: `indirect`. Rest elements are specifications of index bit fields. For array index bit fields, you only have to put name of an index bit field. For value index bit fields, you need to pack name of an index bit field and its value to an array. Thas is:
+For Ruby, YAML and JSON formats, an array notation is used for the description. First element is name of register name: `indirect`. Rest elements are specifications of index bit fields. For array index bit fields, you only have to put name of an index bit field. For value index bit fields, you need to pack name of an index bit field and its value to an array. That is:
 
 * Ruby
 
@@ -249,7 +249,7 @@ type: [indirect, foo.foo_0, bar.bar_0, [baz.baz_0, 0]]
 "type": ["indirect", "foo.foo_0", "bar.bar_0", ["baz.baz_0", 0]]
 ```
 
-For spreadsheet format, type name and specifications of index fields are separated by a colon `:` charactor. Each specifications of index bit fields are separated by a newline `\n` or comma `,` charactors. In addition, for value index bit fields, name of index bt field and its value are separated by a colon `:` charactor. That is:
+For spreadsheet format, type name and specifications of index fields are separated by a colon `:` character. Each specifications of index bit fields are separated by a newline `\n` or comma `,` characters. In addition, for value index bit fields, name of index bit field and its value are separated by a colon `:` character. That is:
 
 ```
 indirect:
@@ -268,7 +268,7 @@ Followings are examples to show usage of index bit fields.
 
 This example shows useage of array index bit fields.
 
-BAR.BAR_0 and BAZ.BAZ_0 bit fiels are used as index of FOO register. Only FOO[0][1] can be accessed when BAR.BAR_0 bit field is 0 and BAZ.BAZ_0 bit field is 1.
+BAR.BAR_0 and BAZ.BAZ_0 bit fields are used as index of FOO register. Only FOO[0][1] can be accessed when BAR.BAR_0 bit field is 0 and BAZ.BAZ_0 bit field is 1.
 
 * FOO_0 register
     * value index bit field
@@ -289,7 +289,7 @@ BAR.BAR_0 bit field is used to determine which register is enabled. If BAR.BAR_0
     * value index bit field
         * BAZ.BAZ_0 bit field, value 0
 
-This exmaple shows combination of both types of index bit fields. If BAZ.BAZ_0 bit field is not 0 then all elements of FOO register cannot be accessed. If BAR.BAR_0 bit field is 0, BAR.BAR_1 bit field is 1 and BAZ.BAZ_0 bit field is 0 then FOO[0][1] register can be accessed.
+This example shows combination of both types of index bit fields. If BAZ.BAZ_0 bit field is not 0 then all elements of FOO register cannot be accessed. If BAR.BAR_0 bit field is 0, BAR.BAR_1 bit field is 1 and BAZ.BAZ_0 bit field is 0 then FOO[0][1] register can be accessed.
 
 ## Attributes of Bit Field
 
@@ -321,10 +321,10 @@ A bit assignment consists of `lsb`, `width`, `sequence size` and `step` values.
     * LSB position of a bit field
 * width
     * Width of a bit field
-    * Defalt value: 1
+    * Default value: 1
 * sequence size
-    * To specify how many bit fiels are sequenced
-    * Defalt value: 1
+    * To specify how many bit fields are sequenced
+    * Default value: 1
 * step
     * Gap between each sequential bit fields
     * Default value: width
@@ -352,7 +352,7 @@ bit_assignment: { lsb: 0, width: 4, sequence_size: 4, step: 8 }
 "bit_assignment": { "lsb": 0, "width": 4, "sequence_size": 4, "step": 8 }
 ```
 
-For spreadsheet, these values are concatenated by using colon `:` charactors.
+For spreadsheet, these values are concatenated by using colon `:` characters.
 
 ```
 0:8
@@ -409,27 +409,27 @@ Allowed types are listed below:
     * bit field specified by `reference` attribute is used as `mask` if given
 * w0c
     * write 0 to clear bit field
-    * clear bits in which 0 is wrtten
+    * clear bits in which 0 is written
     * bit field specified by `reference` attribute is used as `mask` if given
 * w1c
     * write 1 clear bit field
-    * clear bits in which 1 is wrtten
+    * clear bits in which 1 is written
     * bit field specified by `reference` attribute is used as `mask` if given
 * rs
     * read set bit field
     * set all bits to 1 when a bit field is read
 * w0s
     * write 0 set bit field
-    * set bits in which 0 is wrtten to 1
+    * set bits in which 0 is written
 * w1s
     * write 1 set bit field
-    * set bits in which 1 is wrtten to 1
+    * set bits in which 1 is written
 * rwe
-    * read write witn enable bit field
-    * can be written only when the bit field spefied by `reference` attribute is 1
+    * read write with enable bit field
+    * can be written only when the bit field specified by `reference` attribute is 1
 * rwl
-    * read write witn lock bit field
-    * can be written only when the bit field spefied by `reference` attribute is 0
+    * read write with lock bit field
+    * can be written only when the bit field specified by `reference` attribute is 0
 * reserved
     * reserved bit field
 
