@@ -80,7 +80,7 @@ This is specify how declare array ports for generated SystemVerilog RTL.
         * use packed array format
     * unpacked
         * use unpacked array format
-    * vectorized
+    * serialized
         * serialize to one-dimension vector
 * Default value
     * packed
@@ -108,7 +108,7 @@ output [1:0][3:0][3:0] o_foo
 output [3:0] o_foo[2][4]
 ```
 
-* vectorized
+* serialized
 
 ```systemverilog
 output [31:0] o_foo
