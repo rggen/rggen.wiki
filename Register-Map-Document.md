@@ -96,6 +96,8 @@ Description rules for spreadsheet format are listed below.
 * Put attributes of registers to cells from 2nd to 5th
 * Start description of bit fields from 6th column
 
+![spreadsheet](https://github.com/rggen/rggen/wiki/images/spreadsheet.png)
+
 You can get an sample XLSX file from [here](https://github.com/rggen/rggen/blob/master/sample/block_0.xlsx).
 
 ## Allowed Attributes
