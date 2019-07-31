@@ -6,7 +6,7 @@ There are some differences between version 0.9 and the old version. This documen
 
 ### Renaming Attribute Names
 
-Some attributes are renamed. You need to chaange attribute names according to the table below.
+Some attributes are renamed. You need to change attribute names according to the table below.
 
 | Old Name                 | New Name               |
 |:-------------------------|:-----------------------|
@@ -33,7 +33,7 @@ According to renaming attribute name, polarity of this attribute is also swapped
 
 ### offset_address
 
-Formt of offset address is changed. For new format, you have to put a start address only; an end address is not needed.
+Format of offset address is changed. For new format, you have to put a start address only; an end address is not needed.
 
 * Old Format
     * `0x00 - 0x07`
@@ -68,7 +68,7 @@ The `bit_assignment` attribute is enhanced and its format is also changed. A bit
 
 ### Specifying Method of Bit Field
 
-Condition for uniqueness of bit field name is relaxed; A bit field name should be uniqe within a register. To specify a bit field for some attribute, e.g. `reference` attribute, register name is also needed.
+Condition for uniqueness of bit field name is relaxed; A bit field name should be unique within a register. To specify a bit field for some attribute, e.g. `reference` attribute, register name is also needed.
 
 For example, `FOO_0` bit field belong to `FOO` register. To specify `FOO_0` bit field, you need to describe it like `FOO.FOO_0`.
 
@@ -87,3 +87,11 @@ Order of attributes of register and bit field is changed according to the table 
 | 7 | bit field type | bit field type |
 | 8 | initial value  | initial value  |
 | 9 | reference      | reference      |
+
+* New Register Map Format
+
+![new register map](https://github.com/rggen/rggen/wiki/images/spreadsheet.png)
+
+* Old Register Map Format
+
+![old register map](https://github.com/rggen/rggen/wiki/images/old_register_map.png)
