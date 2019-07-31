@@ -361,6 +361,12 @@ For spreadsheet, these values are concatenated by using colon `:` characters.
 0:4:4:8
 ```
 
+A bit assignment is not limited by width of data bus. For example, if width of data bus is 32 bits then following bit assignments are allowed.
+
+* lsb: 32
+* lsb: 0, width: 64
+* lsb: 0, width: 16, sequence size: 4
+
 Following examples shows actual bit assignments for each notations.
 
 * lsb: 0
@@ -375,12 +381,12 @@ Following examples shows actual bit assignments for each notations.
         * [7:4]
         * [11:8]
         * [15:12]
-* lsb:0, width: 4, sequence_size: 4, step: 8
+* lsb:0, width: 8, sequence_size: 4, step: 16
     * actual assignments
-        * [3:0]
-        * [11:8]
-        * [19:16]
-        * [27:24]
+        * [7:0]
+        * [23:16]
+        * [39:32]
+        * [55:48]
 
 ### type
 
