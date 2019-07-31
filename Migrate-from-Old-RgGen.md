@@ -19,3 +19,12 @@ Some attributes are renamed. See the table below.
 #### array_port_format
 
 `vectored` value is one of allowed values of this attribute and this value is renamed. New name is `serialized`.
+
+#### unfold_sv_interface_port
+
+According to renaming attribute name, polarity of this attribute is also swapped. 
+
+| Old Value    | New Value    |
+|:-------------|:-------------|
+| true/on/yes  | false/off/no |
+| false/off/no | true/on/yes  |
