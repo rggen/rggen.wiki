@@ -402,7 +402,7 @@ This is to specify to type of a bit field.
 Allowed types are listed below:
 
 * rw
-    * read write` bit field
+    * read write bit field
 * ro
     * read only bit field
     * return value of the bit field specified by `reference` attribute if given
@@ -432,12 +432,18 @@ Allowed types are listed below:
 * w1s
     * write 1 set bit field
     * set bits in which 1 is written
+* rwc
+    * read write bit field with `clear` signal
+    * reset its value when `clear` signal is asserted
+    * bit field specified by `reference` attribute is used as `clear` signal if given
 * rwe
-    * read write with enable bit field
-    * can be written only when the bit field specified by `reference` attribute is 1
+    * read write bit field with `enable` signal
+    * can be written only when `enable` signals is 1
+    * bit field specified by `reference` attribute is used as `enable` signal if given
 * rwl
-    * read write with lock bit field
-    * can be written only when the bit field specified by `reference` attribute is 0
+    * read write bit field with `lock` signal
+    * can be written only when `lock` signals is 0
+    * bit field specified by `reference` attribute is used as `lock` signal if given
 * reserved
     * reserved bit field
 
