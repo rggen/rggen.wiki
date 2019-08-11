@@ -11,19 +11,19 @@ At first, you need to write a configuration file to describe common design infor
 
 You want to know detail of configuration file, see [[this page|Configuration File]].
 
-## Register Map Documents
+## Register Map Specifications
 
-Next, you need to write register map documents to describe information of control and status registers (CSR) in your design. Following file formats are supported. RgGen can handle these files directly so you don't need any conversions.
+Next, you need to write register map specifications to describe information of control and status registers (CSR) in your design. Following file formats are supported. RgGen can handle these files directly so you don't need any conversions.
 
 * Ruby with description APIs
 * YAML and JSON
 * Spreadsheet (XLSX, XLS, OSD, CSV)
 
-You want to know detail of register map document, see [[this page|Register Map Document]].
+You want to know detail of register map specifications, see [[this page|Register Map Specifications]].
 
 ## Generate Source Files
 
-You can use the `rggen` executable to generate source files from your configuration file and register map documents like below:
+You can use the `rggen` executable to generate source files from your configuration file and register map specifications like below:
 
 ```
 $ rggen --configuration your_configuration.yml your_register_map_1.rb your_register_map_2.rb
@@ -76,18 +76,18 @@ $ simulator \
 
 ## Try RgGen!
 
-RgGen has sample configuration files and register map documents listed below.
+RgGen has sample configuration files and register map specifications listed below.
 
 * Configuration File
     * https://github.com/rggen/rggen/blob/master/sample/config.yml
     * https://github.com/rggen/rggen/blob/master/sample/config.json
-* Register Map Document (Ruby)
+* Register Map specifications (Ruby)
     * https://github.com/rggen/rggen/blob/master/sample/block_0.rb
     * https://github.com/rggen/rggen/blob/master/sample/block_1.rb
-* Register Map Document (YAML)
+* Register Map specifications (YAML)
     * https://github.com/rggen/rggen/blob/master/sample/block_0.yml
     * https://github.com/rggen/rggen/blob/master/sample/block_1.yml
-* Register Map Document (XLSX)
+* Register Map specifications (XLSX)
     * https://github.com/rggen/rggen/blob/master/sample/block_0.xlsx
     * https://github.com/rggen/rggen/blob/master/sample/block_1.xlsx
 

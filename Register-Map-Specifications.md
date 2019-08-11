@@ -1,6 +1,6 @@
-# Register Map Document
+# Register Map Specifications
 
-This document will describe basic structure of register map document and allowed attributes.
+This document will describe basic structure of register map specifications and allowed attributes.
 
 ## Basic Structure
 
@@ -23,7 +23,7 @@ There are three basic APIs to describe your register map:
 * bit_field
     * Describe attributes of a bit field in the given block
 
-You can use these APIs to write your regiter map documents like below:
+You can use these APIs to write your regiter map specifications like below:
 
 ```ruby
 register_block {
