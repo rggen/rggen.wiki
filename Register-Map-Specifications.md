@@ -444,6 +444,10 @@ Allowed types are listed below:
     * read write bit field with `lock` signal
     * can be written only when `lock` signals is 0
     * bit field specified by `reference` attribute is used as `lock` signal if given
+* w0trg
+    * assert trigger bits in which 0 is written
+* w1trg
+    * assert trigger bits in which 1 is written
 * reserved
     * reserved bit field
 
