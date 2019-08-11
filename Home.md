@@ -4,5 +4,5 @@ Welcome to the RgGen wiki!
 
 * [[Getting Started]]
 * [[Configuration File]]
-* [[Register Map Document]]
+* [[Register Map Specifications]]
 * [[Migrate from Old RgGen]]
