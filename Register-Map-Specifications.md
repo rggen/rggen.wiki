@@ -472,3 +472,14 @@ This is to specify reference bit field of a bit field.
     * (5 + n, 10)
 * Optional
     * Depend on type of bit field
+
+### comment
+
+This is for comments for a bit field.
+
+* API/Key name
+    * `comment`
+* Cell location
+    * (5 + n, 11)
+* Optional
+    * Yes
