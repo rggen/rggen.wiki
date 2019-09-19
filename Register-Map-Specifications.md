@@ -413,45 +413,64 @@ Allowed types are listed below:
     * write only bit field
 * rc
     * read clear bit field
-    * clear its content when a bit field is read
+    * set all bits to 0 when the bit field is read
     * bit field specified by `reference` attribute is used as `mask` if given
 * w0c
-    * write 0 to clear bit field
-    * clear bits in which 0 is written
+    * write 0 clear bit field
+    * set bits written 0 in to 0
     * bit field specified by `reference` attribute is used as `mask` if given
 * w1c
     * write 1 clear bit field
-    * clear bits in which 1 is written
+    * set bits written 1 in to 1
     * bit field specified by `reference` attribute is used as `mask` if given
 * rs
     * read set bit field
-    * set all bits to 1 when a bit field is read
+    * set all bits to 1 when the bit field is read
+    * all bits are set to 1 when the bit field is read
 * w0s
     * write 0 set bit field
-    * set bits in which 0 is written
+    * set bits written 0 in to 1
 * w1s
     * write 1 set bit field
-    * set bits in which 1 is written
+    * set bits written 1 in to 1
 * rwc
-    * read/write bit field with `clear` signal
+    * read/write with `clear` bit field
     * reset its value when `clear` signal is asserted
     * bit field specified by `reference` attribute is used as `clear` signal if given
 * rwe
-    * read/write bit field with `enable` signal
+    * read/write with `enable` bit field
     * can be written only when `enable` signals is 1
     * bit field specified by `reference` attribute is used as `enable` signal if given
 * rwl
-    * read/write bit field with `lock` signal
+    * read/write with `lock` bit field
     * can be written only when `lock` signals is 0
     * bit field specified by `reference` attribute is used as `lock` signal if given
 * rws
-    * read/write bit field with `set` signal
+    * read/write with `set` bit field
     * external value input will be taken in when `set` signal is asserted
-    * bit field specified by `reference` attribute is used as `set` signal if given 
+    * bit field specified by `reference` attribute is used as `set` signal if given
+* w0crs
+    * write 0 clear/read set bit field
+    * set bits written 0 in to 0
+    * set all bits when the bit field is read
+* w1crs
+    * write 1 clear/read set bit field
+    * set bits written 1 in to 0
+    * set all bits when the bit field is read
+* w0src
+    * write 0 set/read clear bit field
+    * set bits written 0 in to 1
+    * set all bits to 0 when the bit field is read
+* w1src
+    * write 1 set/read clear bit field
+    * set bits written 1 in to 1
+    * set all bits to 0 when the bit field is read
 * w0trg
-    * assert trigger bits in which 0 is written
+    * write 0 trigger bit field
+    * assert trigger signals corresponding with bits written 0 in
 * w1trg
-    * assert trigger bits in which 1 is written
+    * write 1 trigger bit field
+    * assert trigger signals corresponding with bits written 1 in
 * reserved
     * reserved bit field
 
