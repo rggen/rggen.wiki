@@ -163,6 +163,8 @@ Two registers can share the same address range if access policies of these regis
 | write-only      | write-only      | No                   |
 | read-only       | write-only      | Yes                  |
 
+Offset address will be calcurated from the previous register if it is not specified.
+
 #### size
 
 This is to specify how many words a register contains. In this context, `word` means with of a register but not width of data bus.
@@ -321,6 +323,7 @@ A bit assignment consists of `lsb`, `width`, `sequence size` and `step` values.
 
 * lsb
     * LSB position of a bit field
+    * LSB will be calcurated from the previous bit field if it is not specified
 * width
     * Width of a bit field
     * Default value: 1
@@ -471,6 +474,11 @@ Allowed types are listed below:
 * w1trg
     * write 1 trigger bit field
     * assert trigger signals corresponding with bits written 1 in
+* w1
+    * can be written first one after hard reset only
+    * subsequent writes will be ignored
+* wo1
+    * write-only version of `w1` bit field type
 * reserved
     * reserved bit field
 
@@ -484,6 +492,110 @@ This is to specify initial value of a bit field.
     * (5 + n, 9)
 * Optional
     * Depend on type of bit field
+
+There are three formats to specify initial value:
+
+#### constant initial value
+
+Specify a constant value. Specified value will be used as initial value of a bit field directly.
+
+* Ruby
+
+```ruby
+initial_value 0x0
+```
+
+* YAML
+
+```yaml
+initial_value: 0x0
+```
+
+* JSON
+
+```json
+{ "initial_value": 0 }
+```
+
+* Spreadsheet
+
+```
+0x0
+```
+
+#### parameterized initial value
+
+You need to use this format if you want to parameterize the initial value.
+Specified value will be used as default value of the parameter to configure the initial value.
+
+* Ruby
+
+```ruby
+initial_value default: 0x0
+```
+
+* YAML
+
+```yaml
+initial_value: { default: 0x0 }
+```
+
+* JSON
+
+```json
+{ "initial_value": { "default": 0 } }
+```
+
+* Spreadsheet
+
+```
+default: 0x0
+```
+
+#### array initial value
+
+You need to use this format if you want to specify initial values of each elements of sequential bit field.
+This format is allowed for sequenctial bit field only.
+
+* Ruby
+
+```ruby
+initial_value [0x0, 0x1, 0x2, 0x3]
+```
+
+* YAML
+
+```yaml
+initial_value: [0x0, 0x1, 0x2, 0x3]
+```
+
+* JSON
+
+```json
+{ "initial_value": [0, 1, 2, 3] }
+```
+
+* Spreadsheet
+
+```
+0x0, 0x1, 0x2, 0x3
+```
+
+or
+
+```
+0x0
+0x1
+0x2
+0x3
+```
+
+If sequential size is 4 and initial value setting is `[0, 1, 2, 3]` then initial value assignments are like below:
+
+* bit_field[0]: 0x0
+* bit_field[1]: 0x1
+* bit_field[2]: 0x2
+* bit_field[3]: 0x3
 
 ### reference
 
