@@ -51,7 +51,7 @@ register_block {
 
 In addition, there are APIs to describe for each attributes. Details will be describe in following sections.
 
-You can get a detailed sample from [here](https://github.com/rggen/rggen/blob/master/sample/block_0.rb).
+You can get a detailed sample from [here](https://github.com/rggen/rggen-sample/blob/master/block_0.rb).
 
 ### YAML/JSON
 
@@ -77,7 +77,7 @@ register_blocks: [
 ]
 ```
 
-You can get a detailed sample from [here](https://github.com/rggen/rggen/blob/master/sample/block_0.yml).
+You can get a detailed sample from [here](https://github.com/rggen/rggen-sample/blob/master/block_0.yml).
 
 ### Spreadsheet
 
@@ -98,7 +98,7 @@ Description rules for spreadsheet format are listed below.
 
 ![spreadsheet](https://github.com/rggen/rggen/wiki/images/spreadsheet.png)
 
-You can get an sample XLSX file from [here](https://github.com/rggen/rggen/blob/master/sample/block_0.xlsx).
+You can get an sample XLSX file from [here](https://github.com/rggen/rggen-sample/blob/master/block_0.xlsx).
 
 ## Allowed Attributes
 
@@ -555,7 +555,7 @@ default: 0x0
 #### array initial value
 
 You need to use this format if you want to specify initial values of each elements of sequential bit field.
-This format is allowed for sequenctial bit field only.
+This format is allowed for sequential bit field only.
 
 * Ruby
 
