@@ -90,7 +90,6 @@ RgGen has sample configuration files and register map specifications listed belo
     * https://github.com/rggen/rggen-sample/blob/master/block_1.yml
 * Register Map specifications (XLSX)
     * https://github.com/rggen/rggen-sample/blob/master/block_0.xlsx
-    * https://github.com/rggen/rggen-sample/blob/master/block_1.xlsx
 
 You can get these sample files from [here](https://github.com/rggen/rggen-sample/tree/master) and try to use RgGen by using them.
 
