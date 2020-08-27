@@ -4,80 +4,149 @@ This document will describe basic structure of register map specifications and a
 
 ## Basic Structure
 
-Supported file formats are listed below:
+The register map specification consists of following 4 structures:
+
+* **register block**
+    * Represents a design hierarchy
+    * Can contain one or more register files and registers
+* **register file**
+    * A logical collection of register files and registers
+    * Can contain one or more register files and registers
+* **register**
+    * A set of one or more bit fields
+    * A single entry that is accessible by software at a given address
+* **bit field**
+    * The lowest-level structure
+    * Provides basic functionalities of CSRs
+
+You can write your register map specification by using following file formats:
 
 * Ruby with description APIs
 * YAML/JSON
 * Spreadsheet
+* [SiFive DUH](https://github.com/sifive/duh)
+    * Optional
+    * Need [rggen-duh](https://github.com/rggen/rggen-duh) plugin
 
 ### Ruby
 
-There are three basic APIs to describe your register map:
+There are 4 basic APIs to describe your register map specifications:
 
-* register_block
+* `register_block`
     * Describe attributes of a register block in the given block
-    * Describe its followed registers by using the `register` API
-* register
+    * Describe followed register files by using the `register_file` API
+    * Describe followed registers by using the `register` API
+* `register_file`
+    * Describe attributes of a register file in the given block
+    * Describe followed register files by using the `register_file` API
+    * Describe followed registers by using the `register` API
+* `register`
     * Describe attributes of a register in the given block
-    * Describe its followed bit fields by using the `bit_field` API
-* bit_field
+    * Describe followed bit fields by using the `bit_field` API
+* `bit_field`
     * Describe attributes of a bit field in the given block
 
-You can use these APIs to write your regiter map specifications like below:
+You can use these APIs to write your register map specifications like below:
 
 ```ruby
 register_block {
-  # Describe attributes of register block here
+  # Describe attributes of a register block here
   # E.G. block name, size
   name 'block_0'
   byte_size 256
 
   register {
-    # Describe attributes of register here
+    # Describe attributes of a register here
     # E.G. register name, offset address
     name 'register_0'
     offset_address 0x00
 
     bit_field {
-      # Describe attributes of bit field here
+      # Describe attributes of a bit field here
       # E.G. bit field name, bit assignment
       name 'bit_field_0'
       bit_assignment lsb: 0
     }
+
+    bit_field {
+      name 'bit_field_1'
+      bit_assignment lsb: 8, width: 2
+    }
+  }
+
+  register_file {
+    # Describe attributes of a register file here
+    # E.G. name, offset address
+    name 'register_file_0'
+    offset_address 0x10
+
+    register {
+      name 'register_file_1'
+      offset_address 0x00
+
+      bit_field {
+        name 'bit_field_2'
+        bit_assignment lsb: 0
+      }
+
+      bit_field {
+        name 'bit_field_3'
+        bit_assignment lsb: 8, width: 2
+      }
+    }
   }
 }
-
 ```
 
 In addition, there are APIs to describe for each attributes. Details will be describe in following sections.
 
-You can get a detailed sample from [here](https://github.com/rggen/rggen-sample/blob/master/block_0.rb).
+You can get detailed samples from [here](https://github.com/rggen/rggen-sample/blob/master/block_0.rb)
+and [here](https://github.com/rggen/rggen-sample/blob/master/block_1.rb)
 
 ### YAML/JSON
 
-You can describe each register block, register and bit field by using associative array notation. A key corresponds to name of an attribute and a value corresponds to value of an attributes. In addition, for register map, register block and register, there are special members named `register_blocks`, `registers` and `bit_fields`. Each of them contains an array containing for followed layers.
+A register map structure is described by using an array of associative array. Attributes are described as member of an associative array.
+In addition, there are 8 special members listed below:
+
+| Key Name                            | Note                           |
+|:------------------------------------|:-------------------------------|
+| `register_block`, `register_blocks` | Describe register block layers |
+| `register_file`, `register_files`   | Describe register file layers  |
+| `register`, `registers`             | Describe register layers       |
+| `bit_field`, `bit_fields`           | Describe bit field layers      |
+
+These are used to describe lower layer structures.
+Members named `register_block`, `register_file`, `register` and `bit_field` can hold one structure and
+members named `register_blocks`, `register_files`, `registers` and `bit_fields` can hold multiple structures by using the array notation.
 
 This is a simple sample by using YAML format.
 
 ```yaml
-register_blocks: [
-  {
-    name: block_0,
-    byte_size: 256,
-    registers: [
-      {
-        name: register_0
+- register_block:
+  - name: block_0
+    byte_size: 256
+
+  - register:
+    - name: register_0
+      offset_address: 0x00
+      bit_fields:
+      - { name: bit_field_0, bit_assignment: { lsb: 0           } }
+      - { name: bit_field_1, bit_assignment: { lsb: 8, width: 2 } }
+
+  - register_file:
+    - name: register_file_0
+      offset_address: 0x10
+
+    - register:
+      - name: register_1
         offset_address: 0x00
-        bit_fields: [
-          { name: bit_field_0, bit_assignment: { lsb: 0 }},
-        ]
-      }
-    ]
-  }
-]
+        bit_fields:
+        - { name: bit_field_2, bit_assignment: { lsb: 0           } }
+        - { name: bit_field_3, bit_assignment: { lsb: 8, width: 2 } }
 ```
 
-You can get a detailed sample from [here](https://github.com/rggen/rggen-sample/blob/master/block_0.yml).
+You can get detailed samples from [here](https://github.com/rggen/rggen-sample/blob/master/block_0.yml)
+and [here](https://github.com/rggen/rggen-sample/blob/master/block_1.yml).
 
 ### Spreadsheet
 
@@ -99,6 +168,10 @@ Description rules for spreadsheet format are listed below.
 ![spreadsheet](https://github.com/rggen/rggen/wiki/images/spreadsheet.png)
 
 You can get an sample XLSX file from [here](https://github.com/rggen/rggen-sample/blob/master/block_0.xlsx).
+
+#### Note
+
+Spreadsheet format does not support the `register_file` layer.
 
 ## Allowed Attributes
 
@@ -128,11 +201,74 @@ This is to specify byte size of a register block.
 * Optional
     * No
 
+#### comment
+
+This is for comments for a register block.
+
+* API/Key name
+    * `comment`
+* Cell location
+    * N/A
+* Optional
+    * Yes
+
+### Attributes of Register File
+
+#### name
+
+This is to specify name of a register file. It should be unique within the parent register block/register file.
+
+* API/Key name
+    * `name`
+* Cell location
+    * N/A
+* Optional
+    * No
+
+#### offset_address
+
+This is to specify offset address of a register file.
+
+* API/Key name
+    * `offset_address`
+* Cell location
+    * N/A
+* Optional
+    * Yes
+
+Offset address will be calculated from the previous register file/register.
+Address range of a register file cannot be shared with other register files and registers.
+
+#### size
+
+This is to specify repeatation size of a register file.
+
+* API/Key name
+    * `size`
+* Value format
+    * integer (single dimension)
+    * array of integer (multiple dimensions)
+* Cell location
+    * N/A
+* Optional
+    * Yes
+
+#### comment
+
+This is for comments for a register file.
+
+* API/Key name
+    * `comment`
+* Cell location
+    * N/A
+* Optional
+    * Yes
+
 ### Attributes of Register
 
 #### name
 
-This is to specify name of a register. It should be unique within a register block.
+This is to specify name of a register. It should be unique within the parent register block/register file.
 
 * API/Key name
     * `name`
@@ -150,7 +286,7 @@ This is to specify offset address of a register.
 * Cell location
     * (5 + n, 3)
 * Optional
-    * No
+    * Yes
 
 Two registers can share the same address range if access policies of these registers are different. That is:
 
@@ -163,11 +299,12 @@ Two registers can share the same address range if access policies of these regis
 | write-only      | write-only      | No                   |
 | read-only       | write-only      | Yes                  |
 
-Offset address will be calcurated from the previous register if it is not specified.
+Offset address will be calculated from the previous register if it is not specified.
 
 #### size
 
-This is to specify how many words a register contains. In this context, `word` means with of a register but not width of data bus.
+For `default` and `indirect` register type, this is to specify repeatation size of a register.
+For `external` register type, this is to specify how many words a register contains.
 
 * API/Key name
     * `size`
@@ -178,36 +315,6 @@ This is to specify how many words a register contains. In this context, `word` m
     * (5 + n, 4)
 * Optional
     * Yes
-
-Followings are sample notations for each formats.
-
-* Ruby
-
-```ruby
-size 2
-size [2, 3]
-```
-
-* YAML
-
-```yaml
-size: 2
-size: [2, 3]
-```
-
-* JSON
-
-```json
-"size": 2
-"size": [2, 3]
-```
-
-* Spreadsheet
-
-```
-2
-[2, 3]
-```
 
 #### type
 
@@ -270,7 +377,7 @@ Followings are examples to show usage of index bit fields.
         * BAR.BAR_0 bit field
         * BAZ.BAZ_0 bit field
 
-This example shows useage of array index bit fields.
+This example shows usage of array index bit fields.
 
 BAR.BAR_0 and BAZ.BAZ_0 bit fields are used as index of FOO register. Only FOO[0][1] can be accessed when BAR.BAR_0 bit field is 0 and BAZ.BAZ_0 bit field is 1.
 
@@ -295,18 +402,31 @@ BAR.BAR_0 bit field is used to determine which register is enabled. If BAR.BAR_0
 
 This example shows combination of both types of index bit fields. If BAZ.BAZ_0 bit field is not 0 then all elements of FOO register cannot be accessed. If BAR.BAR_0 bit field is 0, BAR.BAR_1 bit field is 1 and BAZ.BAZ_0 bit field is 0 then FOO[0][1] register can be accessed.
 
+#### comment
+
+This is for comments for a register.
+
+* API/Key name
+    * `comment`
+* Cell location
+    * Not supported
+* Optional
+    * Yes
+
 ## Attributes of Bit Field
 
 ### name
 
-This is to specify name of a bit field. It should be unique within a register.
+This is to specify name of a bit field. It should be unique within the parent register.
 
 * API/Key name
     * `name`
 * Cell position
     * (5 + n, 6)
 * Optional
-    * No
+    * Yes
+
+Name of the parent register will be copied as name of a bit field if not set.
 
 ### bit_assignment
 
@@ -323,7 +443,7 @@ A bit assignment consists of `lsb`, `width`, `sequence size` and `step` values.
 
 * lsb
     * LSB position of a bit field
-    * LSB will be calcurated from the previous bit field if it is not specified
+    * LSB will be calculated from the previous bit field if it is not specified
 * width
     * Width of a bit field
     * Default value: 1
@@ -412,6 +532,14 @@ Allowed types are listed below:
 * rof
     * read only bit field
     * return fixed value specified by `initial_value` attribute
+* wrc
+    * write/read clear bit field
+    * write access behaves as-is
+    * clear all bit when a bit field is read
+* wrs
+    * write/read set bit field
+    * write access behaves as-is
+    * set all bit when a bit field is read
 * wo
     * write only bit field
 * rc
@@ -426,6 +554,12 @@ Allowed types are listed below:
     * write 1 clear bit field
     * set bits written 1 in to 1
     * bit field specified by `reference` attribute is used as `mask` if given
+* wc
+    * write clear bit field
+    * clear all bits when a bit field is written
+    * bit field specified by `reference` attribute is used as `mask` if given
+* woc
+    * write-only version of `wc` bit field type
 * rs
     * read set bit field
     * set all bits to 1 when the bit field is read
@@ -436,6 +570,17 @@ Allowed types are listed below:
 * w1s
     * write 1 set bit field
     * set bits written 1 in to 1
+* ws
+    * write set bit field
+    * set all bits to 1 when a bit field is written
+* wos
+    * write-only version of `ws` bit field type
+* w0t
+    * write 0 toggle bit field
+    * toggle bits written 0 in
+* w1t
+    * write 1 toggle bit field
+    * toggle bits written 1 in
 * rwc
     * read/write with `clear` bit field
     * reset its value when `clear` signal is asserted
@@ -455,19 +600,27 @@ Allowed types are listed below:
 * w0crs
     * write 0 clear/read set bit field
     * set bits written 0 in to 0
-    * set all bits when the bit field is read
+    * set all bits when a bit field is read
 * w1crs
     * write 1 clear/read set bit field
     * set bits written 1 in to 0
-    * set all bits when the bit field is read
+    * set all bits when a bit field is read
+* wcrs
+    * write clear/read set bit field
+    * set all bits when a bit field is written
+    * clear all bits when a bit field is read
 * w0src
     * write 0 set/read clear bit field
     * set bits written 0 in to 1
-    * set all bits to 0 when the bit field is read
+    * set all bits to 0 when a bit field is read
 * w1src
     * write 1 set/read clear bit field
     * set bits written 1 in to 1
-    * set all bits to 0 when the bit field is read
+    * set all bits to 0 when a bit field is read
+* wsrc
+    * write set/read clear bit field
+    * clear all bits when a bit field is written
+    * set all bits when a bit field is read
 * w0trg
     * write 0 trigger bit field
     * assert trigger signals corresponding with bits written 0 in
