@@ -18,6 +18,9 @@ Next, you need to write register map specifications to describe information of c
 * Ruby with description APIs
 * YAML and JSON
 * Spreadsheet (XLSX, XLS, OSD, CSV)
+* [SiFive DUH](https://github.com/sifive/duh)
+    * Optional
+    * Need [rggen-duh](https://github.com/rggen/rggen-duh) plugin
 
 You want to know detail of register map specifications, see [[this page|Register Map Specifications]].
 
