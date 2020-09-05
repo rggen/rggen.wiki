@@ -32,12 +32,12 @@ You can use the `rggen` executable to generate source files from your configurat
 $ rggen --configuration your_configuration.yml your_register_map_1.rb your_register_map_2.rb
 ```
 
-Then, `rggen` will write SystemVerilog RTL and UVM RAL models to the current directory. Following table shows naming rule of generated source files.
+Then, `rggen` will write SystemVerilog RTL and UVM register models to the current directory. Following table shows naming rule of generated source files.
 
 | File Type          | Rule                    |
 |:-------------------|:------------------------|
 | SystemVerilog RTL  | `block_name`.sv         |
-| UVM RAL model      | `block_name`_ral_pkg.sv |
+| UVM register model | `block_name`_ral_pkg.sv |
 | Markdown documents | `block_name`.md         |
 
 If you want to change the output directory you can add `-o/--output` option to the command:
@@ -56,12 +56,12 @@ $ rggen --help
 
 ## Use Generated Files
 
-Generated SystemVerilog RTL and UVM RAL models are constructed by using common SystemVerilog modules and UVM RAL class package. You need to get them from GitHub repository and set environment variables to show their location.
+Generated SystemVerilog RTL and UVM register models are constructed by using common SystemVerilog modules and the UVM register model class package. You need to get them from GitHub repository and set environment variables to show their location.
 
-| File Type         | GitHub Repository                     | Environment Variable |
-|:------------------|:--------------------------------------|:---------------------|
-| SystemVerilog RTL | https://github.com/rggen/rggen-sv-rtl | RGGEN_SV_RTL_ROOT    |
-| UVM RAL model     | https://github.com/rggen/rggen-sv-ral | RGGEN_SV_RAL_ROOT    |
+| File Type          | GitHub Repository                     | Environment Variable |
+|:-------------------|:--------------------------------------|:---------------------|
+| SystemVerilog RTL  | https://github.com/rggen/rggen-sv-rtl | RGGEN_SV_RTL_ROOT    |
+| UVM register model | https://github.com/rggen/rggen-sv-ral | RGGEN_SV_RAL_ROOT    |
 
 ```
 $ git clone https://github.com/rggen/rggen-sv-rtl.git
@@ -105,11 +105,11 @@ Execute the above command, you will get following SystemVerilog RTL and UVM RAL 
 * SystemVerilog RTL
     * https://github.com/rggen/rggen-sample/blob/master/block_0.sv
     * https://github.com/rggen/rggen-sample/blob/master/block_1.sv
-* UVM RAL model
+* UVM register model
     * https://github.com/rggen/rggen-sample/blob/master/block_0_ral_pkg.sv
     * https://github.com/rggen/rggen-sample/blob/master/block_1_ral_pkg.sv
 * Markdown documents
     * https://github.com/rggen/rggen-sample/blob/master/block_0.md
     * https://github.com/rggen/rggen-sample/blob/master/block_1.md
 
-In addition, RgGen has an sample testbench to show how to use generated UVM RAL model. You can get the testbench from [here](https://github.com/rggen/rggen-sample-testbench).
+In addition, RgGen has an sample testbench to show how to use generated UVM register model. You can get the testbench from [here](https://github.com/rggen/rggen-sample-testbench).
