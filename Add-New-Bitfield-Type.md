@@ -7,7 +7,7 @@ In this document, we will add a new bit field type named `counter` type to demon
 This bitfield type has the `count` ability:
 
 * Increment `count` value when input named `i_up` is asserted
-* Decremant `count` value when input named `i_down` is asserted
+* Decrement `count` value when input named `i_down` is asserted
 * Clear `count` value when input named `i_clear` is asserted
   * Bitfield within the same register block (reference bitfield) can be used as `i_clear`
 * Return `count` value as the read value
