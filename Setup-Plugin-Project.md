@@ -42,7 +42,7 @@ $ export RGGEN_PLUGINS=`pwd`/lib/rggen/my_plugin/setup.rb:${RGGEN_PLUGINS}
 $ rggen --verbose-version
 ```
 
-Then, you will see the verbose version informatin like below.
+Then, you will see the verbose version information like below.
 
 ```
 $ rggen --verbose-version
