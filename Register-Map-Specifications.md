@@ -297,6 +297,8 @@ Two registers can share the same address range if access policies of these regis
 | read-write      | write-only      | No                   |
 | read-only       | read-only       | No                   |
 | write-only      | write-only      | No                   |
+| reserved        | any             | No                   |
+| any             | reserved        | No                   |
 | read-only       | write-only      | Yes                  |
 
 Offset address will be calculated from the previous register if it is not specified.
@@ -402,6 +404,10 @@ BAR.BAR_0 bit field is used to determine which register is enabled. If BAR.BAR_0
 
 This example shows combination of both types of index bit fields. If BAZ.BAZ_0 bit field is not 0 then all elements of FOO register cannot be accessed. If BAR.BAR_0 bit field is 0, BAR.BAR_1 bit field is 1 and BAZ.BAZ_0 bit field is 0 then FOO[0][1] register can be accessed.
 
+##### reserved
+
+This register type is used to reserve the address range for future use.
+
 #### comment
 
 This is for comments for a register.
@@ -439,14 +445,14 @@ This to specify bit assignment of a bit fields.
 * Optional
     * No
 
-A bit assignment consists of `lsb`, `width`, `sequence size` and `step` values.
+A bit assignment consists of `width`, `lsb`, `sequence size` and `step` values.
 
-* lsb
-    * LSB position of a bit field
-    * LSB will be calculated from the previous bit field if it is not specified
 * width
     * Width of a bit field
     * Default value: 1
+* lsb
+    * LSB position of a bit field
+    * LSB will be calculated from the previous bit field if it is not specified
 * sequence size
     * To specify how many bit fields are sequenced
     * Default value: 1
@@ -459,29 +465,29 @@ For Ruby, YAML and JSON formats, an associative array is used to describe above 
 * Ruby
 
 ```ruby
-bit_assignment lsb: 0, width: 8
-bit_assignment lsb: 0, width: 4, sequence_size: 4, step: 8
+bit_assignment width: 8, lsb: 0
+bit_assignment width: 4, lsb: 0, sequence_size: 4, step: 8
 ```
 
 * YAML
 
 ```yaml
-bit_assignment: { lsb: 0, width: 8 }
-bit_assignment: { lsb: 0, width: 4, sequence_size: 4, step: 8 }
+bit_assignment: { width: 8, lsb: 0 }
+bit_assignment: { width: 4, lsb: 0, sequence_size: 4, step: 8 }
 ```
 
 * JSON
 
 ```json
-"bit_assignment": { "lsb": 0, "width": 8 }
-"bit_assignment": { "lsb": 0, "width": 4, "sequence_size": 4, "step": 8 }
+"bit_assignment": { "width": 8, "lsb": 0 }
+"bit_assignment": { "width": 4, "lsb": 0, "sequence_size": 4, "step": 8 }
 ```
 
 For spreadsheet, these values are concatenated by using colon `:` characters.
 
 ```
-0:8
-0:4:4:8
+8
+4:0:4:8
 ```
 
 A bit assignment is not limited by width of data bus. For example, if width of data bus is 32 bits then following bit assignments are allowed.
