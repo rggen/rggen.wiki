@@ -16,7 +16,7 @@ This bitfield type has the `count` ability:
 
 ## Add `counter` type
 
-You can add a new bitfield type by using the `RgGen.define_list_item_feature` method. You need to write properties of the bitfield, code generation logic, etc., wihtin the given block (code snippet arounded by `do`/`end` keyword).
+You can add a new bitfield type by using the `RgGen.define_list_item_feature` method. You need to write properties of the bitfield, code generation logic, etc., within the given block (code snippet abounded by `do`/`end` keyword).
 
 There is a sample file named `foo.rb` in the `lib/rggen/my_plugin/bit_field/type` directory. Let's rename this file to `counter.rb`. You also need to change the last argument of the `define_list_item_feature` method from `:foo` to `:counter`. This argument means the name of bitfield type.
 
@@ -104,7 +104,7 @@ You need to implement following items for SystemVerilog RTL generation.
 
 You can put them within the `sv_rtl` block.
 
-### Add port delarations
+### Add port declarations
 
 You can add input/output port declarations by using `input`/`output` APIs within the `build` block.
 For example:
@@ -120,22 +120,22 @@ sv_rtl do
 end
 ```
 
-Argumetns of `input`/`outptu` APIS are listed below:
+Arguments of `input`/`output` APIS are listed below:
 
 * 1st argument
   * Handler name of the port
   * You can refer the port by using this name
-* 2nd argumetn
+* 2nd argument
   * You can specify properties of the port by using an associative array
     * name
       * Specify name of the port
       * You need to specify an unique name within the generated module
-      * You can name the port uniquly by inserting `#{full_name}`
+      * You can name the port uniquely by inserting `#{full_name}`
     * width
       * Specify width of the port
-      * You can speicfy width of the bit field by notating `width: width`
+      * You can specify width of the bit field by notating `width: width`
     * array_size/array_format
-      * Speicyf size of array of the port and format of array
+      * Specify size of array of the port and format of array
       * You need to remain them as above
 
 The `counter` bitfield has following four ports:
@@ -175,7 +175,7 @@ When a reference bitfield is specified then the port declaration of `i_clear` sh
 You can know whether or not a reference bitfield is specified by using `bit_field.reference?` API and
 you need to put the declaration of `i_clear` to `if` statement.
 
-Finaly, port declarations of `counter` bitfield type are as follows.
+Finally, port declarations of `counter` bitfield type are as follows.
 
 ```ruby
 sv_rtl do
@@ -205,9 +205,9 @@ end
 ### Add code template
 
 RgGen uses [ERB](https://en.wikipedia.org/wiki/ERuby), a standard template library for Ruby, as a template engine.
-You need to create a code tempalte for an instance of your bitfield module by uisng ERB template.
+You need to create a code template for an instance of your bitfield module by using ERB template.
 
-First, let's review speicifcation of the `counter` bitfield module:
+First, let's review specification of the `counter` bitfield module:
 
 * module name
     * rggen_bit_field_counter
@@ -229,7 +229,7 @@ First, let's review speicifcation of the `counter` bitfield module:
     * o_count
         * Show current count value
 
-Skelton of the code template is below. Changable parts (parameter overriding, port connection) are now blank.
+Skelton of the code template is below. Changeable parts (parameter overriding, port connection) are now blank.
 You need to put it to `lib/rggen/my_plugin/bit_field/type に counter.erb`.
 
 ```erb
@@ -249,8 +249,8 @@ rggen_bit_field_counter #(
 
 As following, the `main_code` mathod is called within `sv_rtl` block. This implements code generation.
 In addition, `from_template: true` is given. This means that code snippet will be generated from
-the template which has the same name and is on the same direcotry. In this case, `counter.erb` is
-infered from `counter.rb` as its template.
+the template which has the same name and is on the same directory. In this case, `counter.erb` is
+inferred from `counter.rb` as its template.
 
 ```ruby
 sv_rtl do
@@ -273,9 +273,9 @@ APIs which you can use for the code template are listed below:
     * Identifier of reset input port
 * bit_field_if
     * Identifier of instance of `rggen_bit_field_if`
-    * Access information, e.g. write/read data, mask, etc., is exchaned via it
+    * Access information, e.g. write/read data, mask, etc., is exchanged via it
 * loop_variables
-    * List of loop varialbes (genvar)
+    * List of loop variables (genvar)
     * You can an element of array port by using `port[loop_variables]`
 * reference_bit_field
     * Handle to its reference bitfield
@@ -363,16 +363,16 @@ This interface has following signals.
 * read_data
     * Read data
 * value
-    * Value used when the bitfield is refered as a reference bitfield
-    * Normaly, it is the same with read_data
+    * Value used when the bitfield is referred as a reference bitfield
+    * Normally, it is the same with read_data
     * You can set a different value if you need
 
 #### Access Examples
 
-Following image shows access exmaples.
+Following image shows access examples.
 
 ![Access Examples](https://github.com/rggen/rggen/wiki/images/rggen_bit_field_if.png)
 
 1. `read_mask` is `rm0` and `write_mask` is 0 so this access is a read access
 2. `read_mask` is 0 and `write_mask` is `wm0` so this access is a write access
-3. Sequencial read and write accesses
+3. Sequential read and write accesses
