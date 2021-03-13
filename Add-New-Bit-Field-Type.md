@@ -383,7 +383,7 @@ Just like SystemVerilog RTL generation, you can implement UVM RAL model generati
 APIs which you can use to implement UVM RAL model generation are listed below:
 
 * access
-    * Specify the exisintg access type substituting the bitfiled type which you define
+    * Specify the existing access type substituting the bit field type which you define
         * `access 'RW'`
     * Link to know pre-defined access types
         * https://verificationacademy.com/verification-methodology-reference/uvm/docs_1.2/html/files/reg/uvm_reg_field-svh.html#uvm_reg_field.set_access
