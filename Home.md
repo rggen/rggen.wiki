@@ -7,5 +7,5 @@ Welcome to the RgGen wiki!
 * [[Register Map Specifications]]
 * Create Your Own Plugin
   * [[Setup Plugin Project]]
-  * [[Add New Bitfield Type]]
+  * [[Add New Bit Field Type]]
 * [[Migrate from Old RgGen]]

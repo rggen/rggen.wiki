@@ -1,24 +1,24 @@
-# Add New Bitfield Type
+# Add New Bit Field Type
 
-In this document, we will add a new bit field type named `counter` type to demonstrate how to add your own bitfield type.
+In this document, we will add a new bit field type named `counter` type to demonstrate how to add your own bit field type.
 You can get this sample from [rggen-sample-plugin](https://github.com/rggen/rggen-sample-plugin).
 
-## Specification of `counter` bitfield type
+## Specification of `counter` bit field type
 
-This bitfield type has the `count` ability:
+This bit field type has the `count` ability:
 
 * Increment `count` value when input named `i_up` is asserted
 * Decrement `count` value when input named `i_down` is asserted
 * Clear `count` value when input named `i_clear` is asserted
-  * Bitfield within the same register block (reference bitfield) can be used as `i_clear`
+  * bit field within the same register block (reference bit field) can be used as `i_clear`
 * Return `count` value as the read value
 * Set any value to `count` value by using SW write access
 
 ## Add `counter` type
 
-You can add a new bitfield type by using the `RgGen.define_list_item_feature` method. You need to write properties of the bitfield, code generation logic, etc., within the given block (code snippet abounded by `do`/`end` keyword).
+You can add a new bit field type by using the `RgGen.define_list_item_feature` method. You need to write properties of the bit field, code generation logic, etc., within the given block (code snippet abounded by `do`/`end` keyword).
 
-There is a sample file named `foo.rb` in the `lib/rggen/my_plugin/bit_field/type` directory. Let's rename this file to `counter.rb`. You also need to change the last argument of the `define_list_item_feature` method from `:foo` to `:counter`. This argument means the name of bitfield type.
+There is a sample file named `foo.rb` in the `lib/rggen/my_plugin/bit_field/type` directory. Let's rename this file to `counter.rb`. You also need to change the last argument of the `define_list_item_feature` method from `:foo` to `:counter`. This argument means the name of bit field type.
 
 ```ruby
 # lib/rggen/my_plugin/bit_field/type/counter.rb
@@ -43,7 +43,7 @@ module RgGen
 end
 ```
 
-You also need to enable `counter` bitfield type. To do this, you need to edit the `lib/rggen/setup.rb` file like below.
+You also need to enable `counter` bit field type. To do this, you need to edit the `lib/rggen/setup.rb` file like below.
 
 ```ruby
 # lib/rggen/my_plugin/setup.rb
@@ -52,9 +52,9 @@ RgGen.register_plugin RgGen::MyPlugin do |builder|
 end
 ```
 
-## Describe properties of `counter` bitfield type
+## Describe properties of `counter` bit field type
 
-You need to add properties of a new bitfield type to the `register_block` block within the `define_list_item_feature` method call. Following APIs are defined for this purpose.
+You need to add properties of a new bit field type to the `register_block` block within the `define_list_item_feature` method call. Following APIs are defined for this purpose.
 
 * `read_write`/`read_only`/`write_only`
   * Specify access property
@@ -62,26 +62,26 @@ You need to add properties of a new bitfield type to the `register_block` block 
   * Specify volatility
   * Default: `volatile`
 * `initial_value`
-  * Specify whether or not a bitfield needs its initial value
+  * Specify whether or not a bit field needs its initial value
   * Use `initial_value require: true` if initial value is needed
   * Nothing to do if initial value is not needed
 * `reference`
-  * Specify whether or not a bitfield needs its reference bitfield
-  * Use `reference use: true` if reference bitfield may be needed
-  * Use `reference use: true, require: true` if reference bitfield must be specified
+  * Specify whether or not a bit field needs its reference bit field
+  * Use `reference use: true` if reference bit field may be needed
+  * Use `reference use: true, require: true` if reference bit field must be specified
   * Use `width` keyword if you need to specify required width
     * `reference use: true, width: 2`
-  * Nothing to do if reference bitfield is not needed
+  * Nothing to do if reference bit field is not needed
 
-In case of `counter` bitfield type:
+In case of `counter` bit field type:
 
 * readable and writable
 * volatile
   * `count` value can be changed by external input ports
 * initial value is needed
-* reference bitfield can be used as the `i_clear` input and its width is 1 bit
+* reference bit field can be used as the `i_clear` input and its width is 1 bit
 
-Therefore, description of `counter` bitfield type is like below.
+Therefore, description of `counter` bit field type is like below.
 
 ```ruby
 # lib/rggen/my_plugin/bit_field/type/counter.rb
@@ -100,7 +100,7 @@ end
 You need to implement following items for SystemVerilog RTL generation.
 
 * Port declarations
-* Code snippet generation for an instance of bitfield module
+* Code snippet generation for an instance of bit field module
 
 You can put them within the `sv_rtl` block.
 
@@ -138,14 +138,14 @@ Arguments of `input`/`output` APIS are listed below:
       * Specify size of array of the port and format of array
       * You need to remain them as above
 
-The `counter` bitfield has following four ports:
+The `counter` bit field has following four ports:
 
 * i_clear: 1 bit input
 * i_up: 1 bit input
 * i_down: 1 bit input
 * o_count: `width` bits output
 
-Therefore, port declarations of `counter` bitfield type are as follows.
+Therefore, port declarations of `counter` bit field type are as follows.
 
 ```ruby
 sv_rtl do
@@ -170,12 +170,12 @@ sv_rtl do
 end
 ```
 
-However, there is a requirement that a reference bitfield can be used as `i_clear`.
-When a reference bitfield is specified then the port declaration of `i_clear` should be removed.
-You can know whether or not a reference bitfield is specified by using `bit_field.reference?` API and
+However, there is a requirement that a reference bit field can be used as `i_clear`.
+When a reference bit field is specified then the port declaration of `i_clear` should be removed.
+You can know whether or not a reference bit field is specified by using `bit_field.reference?` API and
 you need to put the declaration of `i_clear` to `if` statement.
 
-Finally, port declarations of `counter` bitfield type are as follows.
+Finally, port declarations of `counter` bit field type are as follows.
 
 ```ruby
 sv_rtl do
@@ -205,9 +205,9 @@ end
 ### Add code template
 
 RgGen uses [ERB](https://en.wikipedia.org/wiki/ERuby), a standard template library for Ruby, as a template engine.
-You need to create a code template for an instance of your bitfield module by using ERB template.
+You need to create a code template for an instance of your bit field module by using ERB template.
 
-First, let's review specification of the `counter` bitfield module:
+First, let's review specification of the `counter` bit field module:
 
 * module name
     * rggen_bit_field_counter
@@ -264,9 +264,9 @@ Code snippet within a pair of `<%=` and `%> will be evaluated as Ruby code and i
 APIs which you can use for the code template are listed below:
 
 * width
-    * Width of the bitfield
+    * Width of the bit field
 * initial_value
-    * Initial (reset) value of the bitfield
+    * Initial (reset) value of the bit field
 * clock
     * Identifier of clock input port
 * reset
@@ -278,7 +278,7 @@ APIs which you can use for the code template are listed below:
     * List of loop variables (genvar)
     * You can an element of array port by using `port[loop_variables]`
 * reference_bit_field
-    * Handle to its reference bitfield
+    * Handle to its reference bit field
 
 In addition, you can also refer ports declared within `build` block by using their handle names.
 
@@ -299,7 +299,7 @@ rggen_bit_field_counter #(
 );
 ```
 
-The `clear` input port does not exist if its reference bitfield is specified.
+The `clear` input port does not exist if its reference bit field is specified.
 In this case, you would get an error like below.
 
 ```
@@ -312,9 +312,9 @@ To fix this error, you need to add a method within `sv_rtl` block and to use thi
 This method will return:
 
 * reference_bit_field
-    * when its reference bitfield is specified
+    * when its reference bit field is specified
 * clear[loop_varialbes]
-    * when no reference bitfield is specified
+    * when no reference bit field is specified
 
 ```ruby
 sv_rtl do
@@ -352,7 +352,7 @@ Access information, e.g. write/read data, mask, etc., are exchanged via this int
 This interface has following signals.
 
 * valid
-    * Shows whether or not the register to which the bitfield belongs is accessed
+    * Shows whether or not the register to which the bit field belongs is accessed
     * It's asserted one clock cycle per one access
 * read_mask
     * Shows which bits are being read
@@ -363,7 +363,7 @@ This interface has following signals.
 * read_data
     * Read data
 * value
-    * Value used when the bitfield is referred as a reference bitfield
+    * Value used when the bit field is referred as a reference bit field
     * Normally, it is the same with read_data
     * You can set a different value if you need
 
@@ -376,3 +376,28 @@ Following image shows access examples.
 1. `read_mask` is `rm0` and `write_mask` is 0 so this access is a read access
 2. `read_mask` is 0 and `write_mask` is `wm0` so this access is a write access
 3. Sequential read and write accesses
+
+## Implement UVM RAL model generation
+
+Just like SystemVerilog RTL generation, you can implement UVM RAL model generation within the `sv_ral` block.
+APIs which you can use to implement UVM RAL model generation are listed below:
+
+* access
+    * Specify the exisintg access type substituting the bitfiled type which you define
+        * `access 'RW'`
+    * Link to know pre-defined access types
+        * https://verificationacademy.com/verification-methodology-reference/uvm/docs_1.2/html/files/reg/uvm_reg_field-svh.html#uvm_reg_field.set_access
+* model_name
+    * Specify the class name of bit field model defined by yourself
+        * `model_name 'rggen_ral_foo_field'`
+
+The `counter` bit field type can be regarded as **RW type with external controls**.
+Therefore, UVM RAL model generation would be as following.
+
+```ruby
+RgGen.define_list_item_feature(:bit_field, :type, :counter) do
+  sv_ral do
+    access 'RW'
+  end
+end
+```
