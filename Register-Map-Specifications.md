@@ -22,7 +22,7 @@ The register map specification consists of following 4 structures:
 You can write your register map specification by using following file formats:
 
 * Ruby with description APIs
-* YAML/JSON
+* YAML/JSON/TOML
 * Spreadsheet
 * [SiFive DUH](https://github.com/sifive/duh)
     * Optional
@@ -103,7 +103,7 @@ In addition, there are APIs to describe for each attributes. Details will be des
 You can get detailed samples from [here](https://github.com/rggen/rggen-sample/blob/master/block_0.rb)
 and [here](https://github.com/rggen/rggen-sample/blob/master/block_1.rb)
 
-### YAML/JSON
+### YAML/JSON/TOML
 
 A register map structure is described by using an array of associative array. Attributes are described as member of an associative array.
 In addition, there are 8 special members listed below:
@@ -119,7 +119,7 @@ These are used to describe lower layer structures.
 Members named `register_block`, `register_file`, `register` and `bit_field` can hold one structure and
 members named `register_blocks`, `register_files`, `registers` and `bit_fields` can hold multiple structures by using the array notation.
 
-This is a simple sample by using YAML format.
+These are simple samples by using YAML format.
 
 ```yaml
 - register_block:
@@ -143,6 +143,29 @@ This is a simple sample by using YAML format.
         bit_fields:
         - { name: bit_field_2, bit_assignment: { lsb: 0           } }
         - { name: bit_field_3, bit_assignment: { lsb: 8, width: 2 } }
+```
+
+```yaml
+register_blocks:
+  - name: block_0
+    byte_size: 256
+
+    registers:
+      - name: register_0
+        offset_address: 0x00
+        bit_fields:
+          - { name: bit_field_0, bit_assignment: { lsb: 0           } }
+          - { name: bit_field_1, bit_assignment: { lsb: 8, width: 2 } }
+
+    register_files:
+      - name: register_file_0
+        offset_address: 0x10
+        
+        registers:
+          - name: register_1
+            offset_address: 0x00
+              - { name: bit_field_2, bit_assignment: { lsb: 0           } }
+              - { name: bit_field_3, bit_assignment: { lsb: 8, width: 2 } }
 ```
 
 You can get detailed samples from [here](https://github.com/rggen/rggen-sample/blob/master/block_0.yml)
