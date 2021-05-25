@@ -81,7 +81,7 @@ $ simulator \
 
 ## Backdoor Access
 
-Generated RTL modules support backdoor access without VPI routine.
+Generated RTL modules and RAL models support backdoor access without VPI routine.
 This section will describe how to enable backdoor access feature.
 
 ### Enable APIs for Backdoor Access
