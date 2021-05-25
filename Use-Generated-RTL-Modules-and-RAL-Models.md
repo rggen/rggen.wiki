@@ -78,3 +78,54 @@ $ simulator \
   -f ${TUE_HOME}/compile.f \
   -f ${RGGEN_SV_RAL_ROOT}/compile.f path/to/your_csr_ral_pkg.sv path/to/your_tb.sv
 ```
+
+## Backdoor Access
+
+Generated RTL modules support backdoor access without VPI routine.
+This section will describe how to enable backdoor access feature.
+
+### Enable APIs for Backdoor Access
+
+Generated RTL modules have APIs for backdoor access.
+To enable APIs, you need to add additional SystemVerilog package and module.
+These package and module are put on the repository for common SystemVerilog modules so you need to clone the repository and set the `RGGEN_SV_RTL_ROOT` environment variable even if you use Verilog RTL or VHDL RTL.
+
+* If you use VHDL modules, you need to use the `compile_without_backdoor_dummy.f` file list instead of the `compile.f` file list.
+
+### Additional Setup for RAL Models
+
+You also need additional setups for RAL models:
+
+1. Tell HDL path to the correspond instance of the CSR module
+    * Use `uvm_reg_block::set_hdl_path_root`
+2. Call `rggen_ral_block::enable_backdoor` to enable backdoor access
+
+This is an example code snippet.
+
+```SystemVerilog
+ral_model.set_hdl_path_root("tb.dut.u_cfg_block_0");
+ral_model.enable_backdoor();
+```
+
+### Compile
+
+You also need to define the `RGGEN_ENABLE_BACKDOOR` macro.
+This is an example command:
+
+```
+$ simulator \
+  +define+RGGEN_ENABLE_BACKDOOR
+  -f ${RGGEN_VERILOG_RTL_ROOT}/compile.f
+  -f ${RGGEN_SV_RTL_ROOT}/compile_backdoor.f
+  -f ${RGGEN_SV_RAL_ROOT}/compile.f
+  path/to/your_csr.v \
+  path/to/your_design.v \
+  path/to/your_csr_ral_pkg.sv \
+  path/to/your_tb.sv
+```
+
+## Sample Testbench
+
+You can get sample testbenches for each HDLs. These testbenches can help you to understand how to use generated RTL modules and RAL models.
+
+https://github.com/rggen/rggen-sample-testbench
