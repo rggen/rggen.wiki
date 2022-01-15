@@ -63,8 +63,7 @@ $ simulator -f ${RGGEN_SV_RAL_ROOT}/compile.f path/to/your_csr_ral_pkg.sv path/t
 
 ### Use Enhanced RAL
 
-I'm also developing an extension library for UVM named [**TUE**](https://github.com/taichi-ishitani/tue).
-TUE includes extended and bug fixed version of UVM reg models.
+[**TUE**](https://github.com/taichi-ishitani/tue) is an extension library for UVM and it includes extended and bug fixed version of UVM reg models.
 
 You can use the above reg models as base classes of RgGen's common class library.
 To do this, you need to get TUE from its GitHub repository and set an environment variable named `TUE_HOME` showing path to the repository.
