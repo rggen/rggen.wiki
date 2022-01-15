@@ -36,3 +36,34 @@ The RgGen bus interface has following signals:
     * Meaning of the above encodings is same as bresp/rresp of AMBA AXI protocol
 * **read_data**
     * Read data
+
+## Typical Timing Diagrams
+
+### Read Access
+
+![Read Access](https://github.com/rggen/rggen/wiki/images/read_access.png)
+
+### Write Access
+
+![Write Access](https://github.com/rggen/rggen/wiki/images/write_access.png)
+
+## Implementations
+
+Bus adapter/bridge modules use the RgGen bus interface protocol. You can find implementations from repositories of RTL common modules.
+
+* SystemVerilog
+    * https://github.com/rggen/rggen-sv-rtl/blob/master/rggen_bus_if.sv
+    * https://github.com/rggen/rggen-sv-rtl/blob/master/rggen_apb_adapter.sv
+    * https://github.com/rggen/rggen-sv-rtl/blob/master/rggen_apb_bridge.sv
+    * https://github.com/rggen/rggen-sv-rtl/blob/master/rggen_axi4lite_adapter.sv
+    * https://github.com/rggen/rggen-sv-rtl/blob/master/rggen_axi4lite_bridge.sv
+* Verilog
+    * https://github.com/rggen/rggen-verilog-rtl/blob/master/rggen_apb_adapter.v
+    * https://github.com/rggen/rggen-verilog-rtl/blob/master/rggen_apb_bridge.v
+    * https://github.com/rggen/rggen-verilog-rtl/blob/master/rggen_axi4lite_adapter.v
+    * https://github.com/rggen/rggen-verilog-rtl/blob/master/rggen_axi4lite_bridge.v
+* VHDL
+    * https://github.com/rggen/rggen-vhdl-rtl/blob/master/rggen_apb_adapter.vhd
+    * https://github.com/rggen/rggen-vhdl-rtl/blob/master/rggen_apb_bridge.vhd
+    * https://github.com/rggen/rggen-vhdl-rtl/blob/master/rggen_axi4lite_adapter.vhd
+    * https://github.com/rggen/rggen-vhdl-rtl/blob/master/rggen_axi4lite_bridge.vhd
