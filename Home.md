@@ -9,4 +9,5 @@ Welcome to the RgGen wiki!
 * [[Create Your Own Plugin]]
   * [[Setup Plugin Project]]
   * [[Add New Bit Field Type]]
+* [[Specification for RgGen Bus Interface Protocol]]
 * [[Migrate from Old RgGen]]
