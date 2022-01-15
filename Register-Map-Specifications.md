@@ -359,6 +359,8 @@ This is to specify type of a register.
 
 This register type is to connect the address range of a register with an external module, e.g. SRAM, FIFO, other CSR module. Generated CSR modules will have interface (rggen_bus_if) port(s) named *`register_name`_bus_if*.
 
+Protocol of the access interface is described [[here|Specification for RgGen Bus Interface Protocol]].
+
 ##### indirect
 
 This register type is used to assign some registers to the same address range. These registers are distinguished by using *index bit fields* and you need to specify them.
