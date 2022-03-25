@@ -66,6 +66,9 @@ Generated SystemVerilog RTL have an adapter module instance specified by this at
       * AMBA APB protocol
     * axi4lite
       * AMBA AXI4-Lite protocol
+    * wishbone
+      * Wishbone protocol
+      * Common RTL modules have not been implemented yet
 * Default value
     * apb
 * API/Kkey name
@@ -117,38 +120,3 @@ output [31:0] o_foo
 You can use any formats if you use generated SystemVerilog RTL inside SystemVerilog module.
 
 You may not use unpacked format if you use generated SystemVerilog RTL inside legacy Verilog module or VHDL.
-
-### fold_sv_interface_port
-
-This is to specify whether or not SystemVerilog interface ports are separated into each individual ports.
-
-* Allowed value
-    * true
-        * SystemVerilog interface ports are declared as is
-    * false
-        * SystemVerilog interface ports are separated into individual ports
-* Default value
-    * true
-* API/Key name
-    * `fold_sv_interface_port`
-
-In case of AMBA APB interface for host interface, if its value is true then `rggen_apb_if` is used for declaration of this APB interface like below:
-
-```systemverilog
-rggen_apb_if.slave apb_if
-```
-
-Otherwise, input and output ports for this APB interface like below:
-
-```systemverilog
-input logic i_psel,
-input logic i_penable,
-input logic [31:0] i_paddr,
-input logic [2:0] i_pprot,
-input logic i_pwrite,
-input logic [3:0] i_pstrb,
-input logic [31:0] i_pwdata,
-output logic o_pready,
-output logic [31:0] o_prdata,
-output logic o_pslverr,
-```
