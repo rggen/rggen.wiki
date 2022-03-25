@@ -557,9 +557,13 @@ Allowed types are listed below:
 
 * rw
     * normal read/write bit field
+* rwtrg
+    * rw bit field type with write/read trigger output signals
 * ro
     * read only bit field
     * return value of the bit field specified by `reference` attribute if given
+* rotrg
+    * ro bit field type with read trigger output signal
 * rof
     * read only bit field
     * return fixed value specified by `initial_value` attribute
@@ -573,6 +577,12 @@ Allowed types are listed below:
     * set all bit when a bit field is read
 * wo
     * write only bit field
+* wotrg
+    * wo bit field type with write trigger output signal
+* rowo
+    * bit field type combining ro and wo bit field type
+* rowotrg
+    * rowo bit field type with write/read trigger output signals
 * rc
     * read clear bit field
     * set all bits to 0 when the bit field is read
