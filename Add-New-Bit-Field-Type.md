@@ -260,7 +260,7 @@ end
 
 ### Implement code template
 
-Code snippet within a pair of `<%=` and `%> will be evaluated as Ruby code and its result will be inserted.
+Code snippet within a pair of `<%=` and `%>` will be evaluated as Ruby code and its result will be inserted.
 APIs which you can use for the code template are listed below:
 
 * width
