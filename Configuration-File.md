@@ -68,7 +68,6 @@ Generated SystemVerilog RTL have an adapter module instance specified by this at
       * AMBA AXI4-Lite protocol
     * wishbone
       * Wishbone protocol
-      * Common RTL modules have not been implemented yet
 * Default value
     * apb
 * API/Kkey name
