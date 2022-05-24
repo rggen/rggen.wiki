@@ -328,7 +328,7 @@ Offset address will be calculated from the previous register if it is not specif
 
 #### size
 
-For `default` and `indirect` register type, this is to specify repeatation size of a register.
+For `default` and `indirect` register type, this is to specify repetition size of a register.
 For `external` register type, this is to specify how many words a register contains.
 
 * API/Key name
@@ -406,7 +406,7 @@ Followings are examples to show usage of index bit fields.
 
 This example shows usage of array index bit fields.
 
-BAR.BAR_0 and BAZ.BAZ_0 bit fields are used as index of FOO register. Only FOO[0][1] can be accessed when BAR.BAR_0 bit field is 0 and BAZ.BAZ_0 bit field is 1.
+BAR.BAR_0 and BAZ.BAZ_0 bit fields are used as index of FOO register. FOO[0][1] can be accessed only when BAR.BAR_0 bit field is 0 and BAZ.BAZ_0 bit field is 1.
 
 * FOO_0 register
     * value index bit field
