@@ -73,9 +73,22 @@ Generated SystemVerilog RTL have an adapter module instance specified by this at
 * API/Kkey name
     * `protocol`
 
+### enable_wide_register
+
+This is to specify whether or not registers of which width is wider than 8 bytes are allowed.
+If you set this attribute true you can define registers of which width wider than 8 bytes. In this case, you cannot generate C header files.
+
+* Allowed value
+    * true/on/yes
+    * false/off/no
+* Default value
+    * false
+* API/Kkey name
+    * `enable_wide_register`
+
 ### array_port_format
 
-This is specify how declare array ports for generated SystemVerilog RTL.
+This is to specify how declare array ports for generated SystemVerilog RTL.
 
 * Allowed value
     * packed
