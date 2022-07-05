@@ -580,7 +580,7 @@ Allowed types are listed below:
 * wotrg
     * wo bit field type with write trigger output signal
 * rowo
-    * bit field type combining ro and wo bit field type
+    * bit field type combining ro and wo bit field types
 * rowotrg
     * rowo bit field type with write/read trigger output signals
 * rc
@@ -665,9 +665,13 @@ Allowed types are listed below:
 * w0trg
     * write 0 trigger bit field
     * assert trigger signals corresponding with bits written 0 in
+* row0trg
+    * bit field type combining ro and w0trg bit field types
 * w1trg
     * write 1 trigger bit field
     * assert trigger signals corresponding with bits written 1 in
+* row1trg
+    * bit field type combining ro and w1trg bit field types
 * w1
     * can be written first one after hard reset only
     * subsequent writes will be ignored
