@@ -7,7 +7,7 @@ This document will describe how to write descriptions of your CSR, how to genera
 At first, you need to write a configuration file to describe common design information of your design, e.g. bus width, address width, bus protocol. Following file formats are supported.
 
 * Ruby with description APIs
-* YAML and JSON
+* YAML, JSON and TOML
 
 You want to know detail of configuration file, see [[this page|Configuration File]].
 
@@ -16,7 +16,7 @@ You want to know detail of configuration file, see [[this page|Configuration Fil
 Next, you need to write register map specifications to describe information of configuration and status registers (CSR) in your design. Following file formats are supported. RgGen can handle these files directly so you don't need any conversions.
 
 * Ruby with description APIs
-* YAML and JSON
+* YAML, JSON and TOML
 * Spreadsheet (XLSX, XLS, OSD, CSV)
 * [SiFive DUH](https://github.com/sifive/duh)
     * Optional
@@ -32,12 +32,13 @@ You can use the `rggen` executable to generate source files from your configurat
 $ rggen --configuration your_configuration.yml your_register_map_1.rb your_register_map_2.rb
 ```
 
-Then, `rggen` will write SystemVerilog RTL and UVM register models to the current directory. Following table shows naming rule of generated source files.
+Then, `rggen` will write SystemVerilog RTL, UVM register models, C header files and Markdown documents to the current directory. Following table shows naming rule of generated source files.
 
 | File Type          | Rule                    |
 |:-------------------|:------------------------|
 | SystemVerilog RTL  | `block_name`.sv         |
 | UVM register model | `block_name`_ral_pkg.sv |
+| C header file      | `block_name`.h          |
 | Markdown documents | `block_name`.md         |
 
 If you want to change the output directory you can add `-o/--output` option to the command:
@@ -100,7 +101,7 @@ You can get these sample files from [here](https://github.com/rggen/rggen-sample
 $ rggen -c config.yml block_0.rb block_1.rb
 ```
 
-Execute the above command, you will get following SystemVerilog RTL and UVM RAL models.
+Execute the above command, you will get following SystemVerilog RTL, UVM RAL models, C header files and Markdown documents.
 
 * SystemVerilog RTL
     * https://github.com/rggen/rggen-sample/blob/master/block_0.sv
@@ -108,7 +109,10 @@ Execute the above command, you will get following SystemVerilog RTL and UVM RAL 
 * UVM register model
     * https://github.com/rggen/rggen-sample/blob/master/block_0_ral_pkg.sv
     * https://github.com/rggen/rggen-sample/blob/master/block_1_ral_pkg.sv
-* Markdown documents
+* C header file
+    * https://github.com/rggen/rggen-sample/blob/master/block_0.h
+    * https://github.com/rggen/rggen-sample/blob/master/block_1.h
+* Markdown document
     * https://github.com/rggen/rggen-sample/blob/master/block_0.md
     * https://github.com/rggen/rggen-sample/blob/master/block_1.md
 
