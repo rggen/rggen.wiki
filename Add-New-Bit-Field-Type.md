@@ -31,24 +31,11 @@ You need to add path to the `counter.rb` file to the `spec.files` variable on th
 
 ```ruby
 # lib/rggen/my_plugin.rb
-module RgGen
-  module MyPlugin
-    setup_plugin :'rggen-my-plugin' do |plugin|
-      plugin.files [
-        # relative path from my_plugin.rb
-        'my_plugin/bit_field/type/counter'
-      ]
-    end
-  end
-end
-```
-
-You also need to enable `counter` bit field type. To do this, you need to edit the `lib/rggen/setup.rb` file like below.
-
-```ruby
-# lib/rggen/my_plugin/setup.rb
-RgGen.register_plugin RgGen::MyPlugin do |builder|
-  builder.enable :bit_field, :type, [:counter]
+RgGen.setup_plugin :'rggen-my-plugin' do |plugin|
+  plugin.version RgGen::MyPlugin::VERSION
+  plugin.files [
+    'my_plugin/bit_field/type/counter'
+  ]
 end
 ```
 
@@ -120,7 +107,7 @@ sv_rtl do
 end
 ```
 
-Arguments of `input`/`output` APIS are listed below:
+Arguments of `input`/`output` APIs are listed below:
 
 * 1st argument
   * Handler name of the port
@@ -230,7 +217,7 @@ First, let's review specification of the `counter` bit field module:
         * Show current count value
 
 Skelton of the code template is below. Changeable parts (parameter overriding, port connection) are now blank.
-You need to put it to `lib/rggen/my_plugin/bit_field/type に counter.erb`.
+You need to put it to `lib/rggen/my_plugin/bit_field/type` and name it `counter.erb`.
 
 ```erb
 rggen_bit_field_counter #(
@@ -247,7 +234,7 @@ rggen_bit_field_counter #(
 );
 ```
 
-As following, the `main_code` mathod is called within `sv_rtl` block. This implements code generation.
+As following, the `main_code` method is called within `sv_rtl` block. This implements code generation.
 In addition, `from_template: true` is given. This means that code snippet will be generated from
 the template which has the same name and is on the same directory. In this case, `counter.erb` is
 inferred from `counter.rb` as its template.
@@ -303,8 +290,8 @@ The `clear` input port does not exist if its reference bit field is specified.
 In this case, you would get an error like below.
 
 ```
-$ rggen --plugin ./lib/rggen/my_plugin/setup.rb --enable sv_rtl --output out sample/sample.yml
-[NameError] undefined local variable or method `clear' for type:counter(bit_field@sv_rtl):#<Class:0x000055b05aa72ff0>
+$ rggen --plugin ./lib/rggen/my_plugin.rb --enable sv_rtl --output out sample/sample.yaml 
+[NameError] undefined local variable or method `clear' for type:counter(bit_field@sv_rtl):#<Class:0x00007fa3f957f108>
 Did you mean?  caller
 ```
 
