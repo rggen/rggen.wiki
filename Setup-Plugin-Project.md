@@ -24,21 +24,17 @@ First you need to do following changes according to your plugin name.
 * lib/rggen/my_plugin/version.rb
   * Do following replacing
     * `PluginTemplate` -> `MyPlugin`
-* lib/rggen/my_plugin/setup.rb
-  * Do following replacings
-    * `PluginTemplate` -> `MyPlugin`
-    * `plugin_template` -> `my_plugin`
 
 Let's print verbose version information to check if RgGen can load your plugin project. To tell location of your plugin project, you can use the `--plugin` runtime option or the `RGGEN_PLUGINS` environment variable.
 
 ```
-$ rggen --plugin `pwd`/lib/rggen/my_plugin/setup.rb --verbose-version
+$ rggen --plugin `pwd`/lib/rggen/my_plugin.rb --verbose-version
 ```
 
 or
 
 ```
-$ export RGGEN_PLUGINS=`pwd`/lib/rggen/my_plugin/setup.rb:${RGGEN_PLUGINS}
+$ export RGGEN_PLUGINS=`pwd`/lib/rggen/my_plugin.rb:${RGGEN_PLUGINS}
 $ rggen --verbose-version
 ```
 
@@ -46,12 +42,13 @@ Then, you will see the verbose version information like below.
 
 ```
 $ rggen --verbose-version
-RgGen 0.24
-  - rggen-core 0.24.0
-  - rggen-default-register-map 0.24.0
-  - rggen-sv-rtl 0.24.0
-  - rggen-sv-ral 0.24.0
-  - rggen-markdown 0.20.0
-  - rggen-spreadsheet-loader 0.19.0
+RgGen 0.27
+  - rggen-core 0.27.0
+  - rggen-default-register-map 0.27.0
+  - rggen-sv-rtl 0.27.0
+  - rggen-sv-ral 0.27.0
+  - rggen-c-header 0.2.0
+  - rggen-markdown 0.23.0
+  - rggen-spreadsheet-loader 0.22.0
   - rggen-my-plugin 0.1.0
 ```
