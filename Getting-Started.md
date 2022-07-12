@@ -79,6 +79,8 @@ $ simulator \
   -f $RGGEN_SV_RAL_ROOT/compile.f your_csr_ral_pkg.sv your_testbench.sv
 ```
 
+If EDA tool which you use does not support the recursive function call feature you need to define `RGGEN_NAIVE_MUX_IMPLEMENTATION` macro.
+
 ## Try RgGen!
 
 RgGen has sample configuration files and register map specifications listed below.
