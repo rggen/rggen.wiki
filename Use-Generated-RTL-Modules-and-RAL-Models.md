@@ -95,17 +95,15 @@ These package and module are put on the repository for common SystemVerilog modu
 
 ### Additional Setup for RAL Models
 
-You also need additional setups for RAL models:
+You also need an additional setup for RAL models:
 
-1. Tell HDL path to the correspond instance of the CSR module
+* Tell HDL path to the correspond instance of the CSR module
     * Use `uvm_reg_block::set_hdl_path_root`
-2. Call `rggen_ral_block::enable_backdoor` to enable backdoor access
 
 This is an example code snippet.
 
 ```SystemVerilog
 ral_model.set_hdl_path_root("tb.dut.u_cfg_block_0");
-ral_model.enable_backdoor();
 ```
 
 ### Compile
