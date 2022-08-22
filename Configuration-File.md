@@ -4,7 +4,7 @@ This document will describe basic structure of configuration file and allowed at
 
 ## Basic Structure
 
-Supported file formats are Ruby with description APIs, YAMl and JSON.
+Supported file formats are Ruby with description APIs, JSON, TOML and YAML.
 
 For Ruby, APIs are associated with configuration attributes; attribute name is equal to API name.
 Thefore, you can write your configuration file in Ruby like below:
@@ -15,14 +15,10 @@ address_width 16
 protocol :apb
 ```
 
-For YAML and JSON, you can describe your configuration by using associative array notation.
-Key names are used as attribute names so you can write your configuration file in YAML or JSON like below:
+For JSON, TOML and YAML, you can describe your configuration by using associative array notation.
+Key names are used as attribute names so you can write your configuration file in these formats like below:
 
-```yaml
-bus_width: 32
-address_width: 16
-protocol: apb
-```
+* JSON
 
 ```json
 {
@@ -30,6 +26,22 @@ protocol: apb
   "address_width": 16,
   "protocol": "apb"
 }
+```
+
+* TOML
+
+```toml
+bus_width     = 32
+address_width = 16
+protocol      = 'apb'
+```
+
+* YAML
+
+```yaml
+bus_width: 32
+address_width: 16
+protocol: apb
 ```
 
 ## Configuration Attributes
