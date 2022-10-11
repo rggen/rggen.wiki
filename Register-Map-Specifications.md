@@ -681,6 +681,8 @@ Allowed types are listed below:
     * subsequent writes will be ignored
 * wo1
     * write-only version of `w1` bit field type
+* custom
+    * see [[this page|'custom'-bit-field-type]] for details
 * reserved
     * reserved bit field
 
