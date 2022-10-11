@@ -567,6 +567,10 @@ Allowed types are listed below:
 * rof
     * read only bit field
     * return fixed value specified by `initial_value` attribute
+* rol
+    * read only/latch bit field
+    * return value which was sampled when its `latch` signal is asserted
+    * bit field specified by `reference` attribute is used as `latch` signal if given
 * wrc
     * write/read clear bit field
     * write access behaves as-is
