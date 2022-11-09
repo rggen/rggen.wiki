@@ -42,8 +42,6 @@ $ export RGGEN_VHDL_RTL_ROOT=`pwd`/rggen-vhdl-rtl
 $ simulator -f ${RGGEN_VHDL_RTL_ROOT}/compile.f path/to/your_csr.vhd path/to/your_desing.vhd
 ```
 
-If EDA tool which you use does not support the recursive function call feature you need to define `RGGEN_NAIVE_MUX_IMPLEMENTATION` macro.
-
 ### SVA Checkers
 
 SystemVerilog common modules have some SVA checkers. You can enable SVA checkers by defining the `RGGEN_ENABLE_SVA` macro.
