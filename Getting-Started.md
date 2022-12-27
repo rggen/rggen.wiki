@@ -34,12 +34,12 @@ $ rggen --configuration your_configuration.yml your_register_map_1.rb your_regis
 
 Then, `rggen` will write SystemVerilog RTL, UVM register models, C header files and Markdown documents to the current directory. Following table shows naming rule of generated source files.
 
-| File Type          | Rule                    |
-|:-------------------|:------------------------|
-| SystemVerilog RTL  | `block_name`.sv         |
-| UVM register model | `block_name`_ral_pkg.sv |
-| C header file      | `block_name`.h          |
-| Markdown documents | `block_name`.md         |
+| File Type          | Rule                                    |
+|:-------------------|:----------------------------------------|
+| SystemVerilog RTL  | `block_name`.sv/`block_name`_rtl_pkg.sv |
+| UVM register model | `block_name`_ral_pkg.sv                 |
+| C header file      | `block_name`.h                          |
+| Markdown documents | `block_name`.md                         |
 
 If you want to change the output directory you can add `-o/--output` option to the command:
 
@@ -107,7 +107,9 @@ Execute the above command, you will get following SystemVerilog RTL, UVM RAL mod
 
 * SystemVerilog RTL
     * https://github.com/rggen/rggen-sample/blob/master/block_0.sv
+    * https://github.com/rggen/rggen-sample/blob/master/block_0_rtl_pkg.sv
     * https://github.com/rggen/rggen-sample/blob/master/block_1.sv
+    * https://github.com/rggen/rggen-sample/blob/master/block_1_rtl_pkg.sv
 * UVM register model
     * https://github.com/rggen/rggen-sample/blob/master/block_0_ral_pkg.sv
     * https://github.com/rggen/rggen-sample/blob/master/block_1_ral_pkg.sv
