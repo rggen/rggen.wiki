@@ -7,7 +7,7 @@ This document will describe basic structure of configuration file and allowed at
 Supported file formats are Ruby with description APIs, JSON, TOML and YAML.
 
 For Ruby, APIs are associated with configuration attributes; attribute name is equal to API name.
-Thefore, you can write your configuration file in Ruby like below:
+Therefore, you can write your configuration file in Ruby like below:
 
 ```ruby
 bus_width 32
