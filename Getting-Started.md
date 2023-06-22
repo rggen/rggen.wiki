@@ -86,6 +86,7 @@ RgGen has sample configuration files and register map specifications listed belo
 * Configuration File
     * https://github.com/rggen/rggen-sample/blob/master/config.yml
     * https://github.com/rggen/rggen-sample/blob/master/config.json
+    * https://github.com/rggen/rggen-sample/blob/master/config.toml
 * Register Map specifications (Ruby)
     * https://github.com/rggen/rggen-sample/blob/master/block_0.rb
     * https://github.com/rggen/rggen-sample/blob/master/block_1.rb
