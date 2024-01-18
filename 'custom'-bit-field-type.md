@@ -27,7 +27,7 @@ type = ['custom', { sw_write = 'set_1', sw_read = 'clear' }]
 * YAML
 
 ```yaml
-type: [:type, sw_write: set_1, sw_read: clear]
+type: [custom, sw_write: set_1, sw_read: clear]
 ```
 
 For spreadsheet formats, type name and property specifications are separated by a colon `:`character. Each property specifications are separated by a newline `\n` or comma `,` characters. In addition, a property specification is devided into property name and its value. These are separated by a colon `:` character. That is:
