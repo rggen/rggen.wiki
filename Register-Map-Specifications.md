@@ -567,10 +567,10 @@ Allowed types are listed below:
 * rof
     * read only bit field
     * return fixed value specified by `initial_value` attribute
-* rol
-    * read only/latch bit field
-    * return value which was sampled when its `latch` signal is asserted
-    * bit field specified by `reference` attribute is used as `latch` signal if given
+* rohw
+    * read only with valid signal for external value input
+    * external value input will be taken in when `valid` signal is asserted
+    * bit field specified by `reference` attribute is used as `valid` signal if given
 * wrc
     * write/read clear bit field
     * write access behaves as-is
@@ -638,10 +638,10 @@ Allowed types are listed below:
     * read/write with `lock` bit field
     * can be written only when `lock` signals is 0
     * bit field specified by `reference` attribute is used as `lock` signal if given
-* rws
-    * read/write with `set` bit field
-    * external value input will be taken in when `set` signal is asserted
-    * bit field specified by `reference` attribute is used as `set` signal if given
+* rwhw
+    * read/write with external value input bit field
+    * external value input will be taken in when `valid` signal is asserted
+    * bit field specified by `reference` attribute is used as `valid` signal if given
 * w0crs
     * write 0 clear/read set bit field
     * set bits written 0 in to 0
