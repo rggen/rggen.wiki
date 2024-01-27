@@ -628,8 +628,12 @@ Allowed types are listed below:
     * toggle bits written 1 in
 * rwc
     * read/write with `clear` bit field
-    * reset its value when `clear` signal is asserted
+    * all bits in the bit field will be cleared to 0 when `clear` signal is asserted
     * bit field specified by `reference` attribute is used as `clear` signal if given
+* rws
+    * read/write with `set` bit field
+    * all bits in the bit field will be set to 0 when `set` signal is asserted
+    * bit field specified by `reference` attribute is used as `set` signal if given
 * rwe
     * read/write with `enable` bit field
     * can be written only when `enable` signals is 1
