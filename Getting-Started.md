@@ -13,7 +13,7 @@ You want to know detail of configuration file, see [[this page|Configuration Fil
 
 ## Register Map Specifications
 
-Next, you need to write register map specifications to describe information of configuration and status registers (CSR) in your design. Following file formats are supported. RgGen can handle these files directly so you don't need any conversions.
+Next, you need to write register map specifications to describe information of control and status registers (CSR) in your design. Following file formats are supported. RgGen can handle these files directly so you don't need any conversions.
 
 * Ruby with description APIs
 * YAML, JSON and TOML
