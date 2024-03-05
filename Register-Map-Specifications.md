@@ -597,7 +597,7 @@ Allowed types are listed below:
     * bit field specified by `reference` attribute is used as `mask` if given
 * w1c
     * write 1 clear bit field
-    * set bits written 1 in to 1
+    * set bits written 1 in to 0
     * bit field specified by `reference` attribute is used as `mask` if given
 * wc
     * write clear bit field
