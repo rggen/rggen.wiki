@@ -78,8 +78,12 @@ Generated SystemVerilog RTL have an adapter module instance specified by this at
       * AMBA APB protocol
     * axi4lite
       * AMBA AXI4-Lite protocol
+    * avalon
+      * Avalon-MM protocol
     * wishbone
       * Wishbone protocol
+    * native
+      * [[RgGen Bus Interface|Specification-for-RgGen-Bus-Interface-Protocol]]
 * Default value
     * apb
 * API/Kkey name
@@ -97,50 +101,3 @@ If you set this attribute true you can define registers of which width wider tha
     * false
 * API/Kkey name
     * `enable_wide_register`
-
-### array_port_format
-
-This is to specify how declare array ports for generated SystemVerilog RTL.
-
-* Allowed value
-    * packed
-        * use packed array format
-    * unpacked
-        * use unpacked array format
-    * serialized
-        * serialize to one-dimension vector
-* Default value
-    * packed
-* API/Key name
-    * `array_port_format`
-
-For example, a port declaration has following attributes:
-
-* port name: o_foo
-* direction: output
-* width: 4
-* array size: 2 x 4
-
-Then, generated port declarations for each configuration are like below.
-
-* packed
-
-```systemverilog
-output [1:0][3:0][3:0] o_foo
-```
-
-* unpacked
-
-```systemverilog
-output [3:0] o_foo[2][4]
-```
-
-* serialized
-
-```systemverilog
-output [31:0] o_foo
-```
-
-You can use any formats if you use generated SystemVerilog RTL inside SystemVerilog module.
-
-You may not use unpacked format if you use generated SystemVerilog RTL inside legacy Verilog module or VHDL.
