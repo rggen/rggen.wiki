@@ -125,6 +125,8 @@ These are simple samples by using YAML format.
 - register_block:
   - name: block_0
     byte_size: 256
+    bus_width: 32
+    protocol: apb
 
   - register:
     - name: register_0
@@ -149,6 +151,8 @@ These are simple samples by using YAML format.
 register_blocks:
   - name: block_0
     byte_size: 256
+    bus_width: 32
+    protocol: apb
 
     registers:
       - name: register_0
@@ -160,7 +164,7 @@ register_blocks:
     register_files:
       - name: register_file_0
         offset_address: 0x10
-        
+
         registers:
           - name: register_1
             offset_address: 0x00
@@ -176,7 +180,6 @@ and [here](https://github.com/rggen/rggen-sample/blob/master/block_1.yml).
 Following spreadsheet formats are supported:
 
 * XLSX
-* XLS
 * OSD
 * CSV
 
@@ -188,7 +191,7 @@ Description rules for spreadsheet format are listed below.
 * Put attributes of registers to cells from 2nd to 5th
 * Start description of bit fields from 6th column
 
-![spreadsheet](https://user-images.githubusercontent.com/2922232/210311768-1f5f865d-b417-4423-bcb5-5d4b372767d9.png)
+![spreadsheet](https://github.com/rggen/rggen/wiki/images/spreadsheet.png)
 
 You can get an sample XLSX file from [here](https://github.com/rggen/rggen-sample/blob/master/block_0.xlsx).
 
@@ -223,6 +226,30 @@ This is to specify byte size of a register block.
     * (2, 3)
 * Optional
     * No
+
+#### bus_width
+
+This is to specify data bus width of a register block.
+Bus width specified in the configuration file will be used if it is not specified.
+
+* API/Key name
+    * `bus_width`
+* Cell location
+    * (3, 3)
+* Optional
+    * Yes
+
+#### protocol
+
+This is to specify bus protocol of a register block.
+Protocol specified in the configuration file will be used if it is not specified.
+
+* API/Key name
+    * `protorol`
+* Cell location
+    * (4, 3)
+* Optional
+    * Yes
 
 #### comment
 
@@ -275,6 +302,40 @@ This is to specify repeatation size of a register file.
     * N/A
 * Optional
     * Yes
+
+You can specify the optional field `step` to specify gap between two array register file elements in `byte` unit.
+
+For Ruby, YAML, JSON and TOML formats, an associative array is used to specify the `step` value. That is:
+
+* Ruby
+
+```ruby
+size: [4, step: 8]
+```
+
+* YAML
+
+```yaml
+size: [4, step: 8]
+```
+
+* JSON
+
+```json
+"size": [ 4, { "step": 8 }]
+```
+
+* TOML
+
+```toml
+size = [4, { step = 8 }]
+```
+
+For spreadsheet format, the repeatation size and the step value are separated by a colon `:` character and the step value is headed by `step:` keyword. That is:
+
+```
+4: step: 8
+```
 
 #### comment
 
@@ -341,6 +402,10 @@ For `external` register type, this is to specify how many words a register conta
 * Optional
     * Yes
 
+You can specify the optional field `step` to specify gap between two array register elements in `byte` unit.
+
+See [Register File#size](#size) for the notation of this field.
+
 #### type
 
 This is to specify type of a register.
@@ -355,6 +420,15 @@ This is to specify type of a register.
 * Optional
     * Yes
 
+
+##### default
+
+This type is selected when the `type` field is not specified.
+
+##### rw
+
+This type is similar to the `default` register type but its accessibility is `read-write` regardless of accessiblity of bit fields contained.
+
 ##### external
 
 This register type is to connect the address range of a register with an external module, e.g. SRAM, FIFO, other CSR module. Generated CSR modules will have interface (rggen_bus_if) port(s) named *`register_name`_bus_if*.
@@ -367,24 +441,34 @@ This register type is used to assign some registers to the same address range. T
 
 There are two types of index bit field. One is *array index bit field* used as index of an array register. Another one is *value index bit field* used as an enable condition.
 
-For Ruby, YAML and JSON formats, an array notation is used for the description. First element is name of register name: `indirect`. Rest elements are specifications of index bit fields. For array index bit fields, you only have to put name of an index bit field. For value index bit fields, you need to pack name of an index bit field and its value to an array. That is:
+For Ruby, YAML JSON and TOML formats, an array notation is used for the description. First element is name of register name: `indirect`. Rest elements are specifications of index bit fields. For array index bit fields, you only have to put name of an index bit field. For value index bit fields, you need to pack name of an index bit field and its value to an array. You can also use an assoiative array to specify multiple value index fields. That is:
 
 * Ruby
 
 ```ruby
-type [:indirect, 'foo.foo_0', 'bar.bar_0', ['baz.baz_0', 0]]
+type [:indirect, 'foo.foo_0', 'bar.bar_0', ['baz.baz_0', 0], ['baz.baz_1', 1]]
+type [:indirect, 'foo.foo_0', 'bar.bar_0', { 'baz.baz_0' => 0, 'baz.baz_1' => 1 }]
 ```
 
 * YAML
 
 ```yaml
-type: [indirect, foo.foo_0, bar.bar_0, [baz.baz_0, 0]]
+type: [indirect, foo.foo_0, bar.bar_0, [baz.baz_0, 0], [baz.baz_1, 1]]
+type: [indirect, foo.foo_0, bar.bar_0, baz.baz_0: 0, baz.baz_1: 1]
 ```
 
 * JSON
 
 ```json
-"type": ["indirect", "foo.foo_0", "bar.bar_0", ["baz.baz_0", 0]]
+"type": ["indirect", "foo.foo_0", "bar.bar_0", ["baz.baz_0", 0], ["baz.baz_1", 1]]
+"type": ["indirect", "foo.foo_0", "bar.bar_0", {"baz.baz_0": 0, "baz.baz_1": 1}]
+```
+
+* TOML
+
+```toml
+type = ['indirect', 'foo.foo_0', 'bar.bar_0', ['baz.baz_0', 0], ['baz.baz_1', 1]]
+type = ['indirect', 'foo.foo_0', 'bar.bar_0', {'baz.baz_0' = 0, 'baz.baz_1' = 1}]
 ```
 
 For spreadsheet format, type name and specifications of index fields are separated by a colon `:` character. Each specifications of index bit fields are separated by a newline `\n` or comma `,` characters. In addition, for value index bit fields, name of index bit field and its value are separated by a colon `:` character. That is:
@@ -394,6 +478,7 @@ indirect:
 foo.foo_0
 bar.bar_0
 baz.baz_0:0
+baz.baz_1:1
 ```
 
 Followings are examples to show usage of index bit fields.
@@ -485,7 +570,7 @@ A bit assignment consists of `width`, `lsb`, `sequence size` and `step` values.
     * Gap between each sequential bit fields
     * Default value: width
 
-For Ruby, YAML and JSON formats, an associative array is used to describe above values. That is:
+For Ruby, YAML, JSON and TOML formats, an associative array is used to describe above values. That is:
 
 * Ruby
 
@@ -506,6 +591,13 @@ bit_assignment: { width: 4, lsb: 0, sequence_size: 4, step: 8 }
 ```json
 "bit_assignment": { "width": 8, "lsb": 0 }
 "bit_assignment": { "width": 4, "lsb": 0, "sequence_size": 4, "step": 8 }
+```
+
+* TOML
+
+```toml
+bit_assignment = { 'width' = 8, 'lsb' = 0 }
+bit_assignment = { "width" = 4, "lsb" = 0, "sequence_size" = 4, "step" = 8 }
 ```
 
 For spreadsheet, these values are concatenated by using colon `:` characters.
@@ -722,7 +814,7 @@ initial_value: 0x0
 * JSON
 
 ```json
-{ "initial_value": 0 }
+"initial_value": 0
 ```
 
 * Spreadsheet
@@ -751,7 +843,7 @@ initial_value: { default: 0x0 }
 * JSON
 
 ```json
-{ "initial_value": { "default": 0 } }
+"initial_value": { "default": 0 }
 ```
 
 * Spreadsheet
@@ -762,8 +854,7 @@ default: 0x0
 
 #### array initial value
 
-You need to use this format if you want to specify initial values of each elements of sequential bit field.
-This format is allowed for sequential bit field only.
+You need to use this format if you want to specify initial values of each elements of sequential bit field or bit fields in an array register.
 
 * Ruby
 
@@ -780,7 +871,13 @@ initial_value: [0x0, 0x1, 0x2, 0x3]
 * JSON
 
 ```json
-{ "initial_value": [0, 1, 2, 3] }
+"initial_value": [0, 1, 2, 3]
+```
+
+* TOML
+
+```toml
+initial_value = [0x0, 0x1, 0x2, 0x3]
 ```
 
 * Spreadsheet
