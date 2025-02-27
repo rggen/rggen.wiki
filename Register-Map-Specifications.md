@@ -186,8 +186,8 @@ Following spreadsheet formats are supported:
 Description rules for spreadsheet format are listed below.
 
 * Describe a register block by using one sheet
-* Put attributes of a register block to 1st and 2nd cells of 3rd column.
-* Start description of registers from 5th row
+* Put attributes of a register block to cells from 1st to 4th of 3rd column.
+* Start description of registers from 7th row
 * Put attributes of registers to cells from 2nd to 5th
 * Start description of bit fields from 6th column
 
