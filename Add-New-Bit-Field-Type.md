@@ -100,8 +100,7 @@ For example:
 sv_rtl do
   build do
     input :value_in, {
-      name: "i_#{fll_name}_value_in", width: 1,
-      array_size: array_size, array_format: array_port_format
+      name: "i_#{fll_name}_value_in", width: 1, array_size: array_size
     }
   end
 end
@@ -138,20 +137,16 @@ Therefore, port declarations of `counter` bit field type are as follows.
 sv_rtl do
   build do
     input :clear, {
-      name: "i_#{full_name}_clear", width: 1,
-      array_size: array_size, array_format: array_port_format
+      name: "i_#{full_name}_clear", width: 1, array_size: array_size
     }
     input :up, {
-      name: "i_#{full_name}_up", width: 1,
-      array_size: array_size, array_format: array_port_format
+      name: "i_#{full_name}_up", width: 1, array_size: array_size
     }
     input :down, {
-      name: "i_#{full_name}_down", width: 1,
-      array_size: array_size, array_format: array_port_format
+      name: "i_#{full_name}_down", width: 1, array_size: array_size
     }
     output :count, {
-      name: "o_#{full_name}_count", width: width,
-      array_size: array_size, array_format: array_port_format
+      name: "o_#{full_name}_count", width: width, array_size: array_size
     }
   end
 end
@@ -169,21 +164,17 @@ sv_rtl do
   build do
     if !bit_field.reference?
       input :clear, {
-        name: "i_#{full_name}_clear", width: 1,
-        array_size: array_size, array_format: array_port_format
+        name: "i_#{full_name}_clear", width: 1, array_size: array_size
       }
     end
     input :up, {
-      name: "i_#{full_name}_up", width: 1,
-      array_size: array_size, array_format: array_port_format
+      name: "i_#{full_name}_up", width: 1, array_size: array_size
     }
     input :down, {
-      name: "i_#{full_name}_down", width: 1,
-      array_size: array_size, array_format: array_port_format
+      name: "i_#{full_name}_down", width: 1, array_size: array_size
     }
     output :count, {
-      name: "o_#{full_name}_count", width: width,
-      array_size: array_size, array_format: array_port_format
+      name: "o_#{full_name}_count", width: width, array_size: array_size
     }
   end
 end
@@ -273,8 +264,8 @@ Let's implement your code template by using the above APIs. Your code template w
 
 ```erb
 rggen_bit_field_counter #(
-  .WIDTH          (<%= width >),
-  .INITIAL_VALUE  (<%= initial_value >)
+  .WIDTH          (<%= width %>),
+  .INITIAL_VALUE  (<%= initial_value %>)
 ) u_bit_field (
   .i_clk        (<%= clock %>),
   .i_rst_n      (<%= reset %>),
@@ -317,8 +308,8 @@ end
 
 ```erb
 rggen_bit_field_counter #(
-  .WIDTH          (<%= width >),
-  .INITIAL_VALUE  (<%= initial_value >)
+  .WIDTH          (<%= width %>),
+  .INITIAL_VALUE  (<%= initial_value %>)
 ) u_bit_field (
   .i_clk        (<%= clock %>),
   .i_rst_n      (<%= reset %>),
