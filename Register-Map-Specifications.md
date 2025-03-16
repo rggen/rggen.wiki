@@ -24,9 +24,6 @@ You can write your register map specification by using following file formats:
 * Ruby with description APIs
 * YAML/JSON/TOML
 * Spreadsheet
-* [SiFive DUH](https://github.com/sifive/duh)
-    * Optional
-    * Need [rggen-duh](https://github.com/rggen/rggen-duh) plugin
 
 ### Ruby
 
