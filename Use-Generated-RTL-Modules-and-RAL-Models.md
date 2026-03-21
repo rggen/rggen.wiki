@@ -7,11 +7,12 @@ This document will describe how to integrate generated RTL modules and RAL model
 RTL modules are composed of common modules.
 You need to get these modules from repositories listed below and set an environment variable showing path to the repository.
 
-| HDL Type      | Repository                                     | Env Variable Name      |
-|:--------------|:-----------------------------------------------|:-----------------------|
-| SystemVerilog | https://github.com/rggen/rggen-sv-rtl.git      | RGGEN_SV_RTL_ROOT      |
-| Verilog       | https://github.com/rggen/rggen-verilog-rtl.git | RGGEN_VERILOG_RTL_ROOT |
-| VHDL          | https://github.com/rggen/rggen-vhdl-rtl.git    | RGGEN_VHDL_RTL_ROOT    |
+| HDL Type      | Repository                                     | Env Variable Name       |
+|:--------------|:-----------------------------------------------|:------------------------|
+| SystemVerilog | https://github.com/rggen/rggen-sv-rtl.git      | RGGEN_SV_RTL_ROOT       |
+| Verilog       | https://github.com/rggen/rggen-verilog-rtl.git | RGGEN_VERILOG_RTL_ROOT  |
+| Veryl         | https://github.com/rggen/rggen-veryl-rtl.git   | (Veryl.toml dependency) |
+| VHDL          | https://github.com/rggen/rggen-vhdl-rtl.git    | RGGEN_VHDL_RTL_ROOT     |
 
 These repositories have also file lists for loading common modules.
 You can load all common module by using these file lists.
@@ -23,7 +24,7 @@ For SystemVerilog:
 ```
 $ git clone https://github.com/rggen/rggen-sv-rtl.git
 $ export RGGEN_SV_RTL_ROOT=`pwd`/rggen-sv-rtl
-$ simulator -f ${RGGEN_SV_RTL_ROOT}/compile.f path/to/your_csr.sv path/to/your_desing.sv
+$ simulator -f ${RGGEN_SV_RTL_ROOT}/compile.f path/to/your_csr.sv path/to/your_design.sv
 ```
 
 For Verilog:
@@ -31,7 +32,7 @@ For Verilog:
 ```
 $ git clone https://github.com/rggen/rggen-verilog-rtl.git
 $ export RGGEN_VERILOG_RTL_ROOT=`pwd`/rggen-verilog-rtl
-$ simulator -f ${RGGEN_VERILOG_RTL_ROOT}/compile.f path/to/your_csr.v path/to/your_desing.v
+$ simulator -f ${RGGEN_VERILOG_RTL_ROOT}/compile.f path/to/your_csr.v path/to/your_design.v
 ```
 
 For VHDL:
@@ -39,7 +40,20 @@ For VHDL:
 ```
 $ git clone https://github.com/rggen/rggen-vhdl-rtl.git
 $ export RGGEN_VHDL_RTL_ROOT=`pwd`/rggen-vhdl-rtl
-$ simulator -f ${RGGEN_VHDL_RTL_ROOT}/compile.f path/to/your_csr.vhd path/to/your_desing.vhd
+$ simulator -f ${RGGEN_VHDL_RTL_ROOT}/compile.f path/to/your_csr.vhd path/to/your_design.vhd
+```
+
+#### Veryl
+
+For Veryl, the common modules maintained at:
+
+https://github.com/rggen/rggen-veryl-rtl
+
+Add the dependency to the `[dependencies]` section in your `Veryl.toml` file:
+
+```toml
+[dependencies]
+"rggen" = { github = "rggen/rggen-veryl-rtl", version = "0.7.0" }
 ```
 
 ### SVA Checkers

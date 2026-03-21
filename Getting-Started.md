@@ -17,7 +17,7 @@ Next, you need to write register map specifications to describe information of c
 
 * Ruby with description APIs
 * YAML, JSON and TOML
-* Spreadsheet (XLSX, OSD, CSV)
+* Spreadsheet (XLSX, ODS, CSV)
 
 You want to know detail of register map specifications, see [[this page|Register Map Specifications]].
 

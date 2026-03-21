@@ -177,7 +177,7 @@ and [here](https://github.com/rggen/rggen-sample/blob/master/block_1.yml).
 Following spreadsheet formats are supported:
 
 * XLSX
-* OSD
+* ODS
 * CSV
 
 Description rules for spreadsheet format are listed below.
@@ -412,8 +412,11 @@ This is to specify type of a register.
 * Cell location
     * (5 + n, 5)
 * Allowed register types
+    * rw
     * external
     * indirect
+    * reserved
+    * maskable
 * Optional
     * Yes
 
@@ -514,6 +517,18 @@ This example shows combination of both types of index bit fields. If BAZ.BAZ_0 b
 ##### reserved
 
 This register type is used to reserve the address range for future use.
+
+##### maskable
+
+This register type supports write masking.
+The write mask is embedded in the upper half word of the write data.
+Bit fields must be assigned only to the lower half word of the bus width.
+
+For example, with BUS_WIDTH=32:
+* Bits [31:16]: mask bits — bit N=1 enables write to data bit N, bit N=0 preserves current value
+* Bits [15:0]: data bits — actual values to be written
+
+No additional signals are needed; mask and data are delivered in a single write transaction.
 
 #### comment
 
@@ -721,7 +736,7 @@ Allowed types are listed below:
     * bit field specified by `reference` attribute is used as `clear` signal if given
 * rws
     * read/write with `set` bit field
-    * all bits in the bit field will be set to 0 when `set` signal is asserted
+    * all bits in the bit field will be set to 1 when `set` signal is asserted
     * bit field specified by `reference` attribute is used as `set` signal if given
 * rwe
     * read/write with `enable` bit field
@@ -774,6 +789,12 @@ Allowed types are listed below:
     * subsequent writes will be ignored
 * wo1
     * write-only version of `w1` bit field type
+* counter
+    * read/write counter bit field
+    * inremente count value when `up` signal is asserted
+    * decremente count value when `down` signal is asserted
+    * clear count value when `clear` signal is asserted
+    * bit field specified by `reference` attribute is used as `clear` signal if given
 * custom
     * see [[this page|'custom'-bit-field-type]] for details
 * reserved
