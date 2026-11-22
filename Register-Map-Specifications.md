@@ -678,11 +678,11 @@ Allowed types are listed below:
 * wrc
     * write/read clear bit field
     * write access behaves as-is
-    * clear all bit when a bit field is read
+    * clear all bits when a bit field is read
 * wrs
     * write/read set bit field
     * write access behaves as-is
-    * set all bit when a bit field is read
+    * set all bits when a bit field is read
 * wo
     * write only bit field
 * wotrg
@@ -712,7 +712,6 @@ Allowed types are listed below:
 * rs
     * read set bit field
     * set all bits to 1 when the bit field is read
-    * all bits are set to 1 when the bit field is read
 * w0s
     * write 0 set bit field
     * set bits written 0 in to 1
@@ -760,8 +759,8 @@ Allowed types are listed below:
     * set all bits when a bit field is read
 * wcrs
     * write clear/read set bit field
-    * set all bits when a bit field is written
-    * clear all bits when a bit field is read
+    * clear all bits when a bit field is written
+    * set all bits when a bit field is read
 * w0src
     * write 0 set/read clear bit field
     * set bits written 0 in to 1
@@ -772,8 +771,8 @@ Allowed types are listed below:
     * set all bits to 0 when a bit field is read
 * wsrc
     * write set/read clear bit field
-    * clear all bits when a bit field is written
-    * set all bits when a bit field is read
+    * set all bits when a bit field is written
+    * clear all bits when a bit field is read
 * w0trg
     * write 0 trigger bit field
     * assert trigger signals corresponding with bits written 0 in
@@ -791,8 +790,8 @@ Allowed types are listed below:
     * write-only version of `w1` bit field type
 * counter
     * read/write counter bit field
-    * inremente count value when `up` signal is asserted
-    * decremente count value when `down` signal is asserted
+    * increment count value when `up` signal is asserted
+    * decrement count value when `down` signal is asserted
     * clear count value when `clear` signal is asserted
     * bit field specified by `reference` attribute is used as `clear` signal if given
 * custom
