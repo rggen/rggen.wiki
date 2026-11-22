@@ -739,11 +739,11 @@ Allowed types are listed below:
     * bit field specified by `reference` attribute is used as `set` signal if given
 * rwe
     * read/write with `enable` bit field
-    * can be written only when `enable` signals is 1
+    * can be written only when `enable` signal is 1
     * bit field specified by `reference` attribute is used as `enable` signal if given
 * rwl
     * read/write with `lock` bit field
-    * can be written only when `lock` signals is 0
+    * can be written only when `lock` signal is 0
     * bit field specified by `reference` attribute is used as `lock` signal if given
 * rwhw
     * read/write with external value input bit field
